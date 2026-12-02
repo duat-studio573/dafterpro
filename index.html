@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دفتر برو - تطبيق إدارة الحسابات والدرج اليومي والجمعيات</title>
+    <meta name="description" content="تطبيق دفتر برو لإدارة حسابات المحلات والأنشطة التجارية، متابعة الدرج اليومي، الحصالة، كروت العملاء، المحافظ الإلكترونية، التحويلات البنكية، والجمعيات الذكية بكل سهولة وأمان.">
+    <meta name="keywords" content="دفتر برو, تطبيق حسابات, إدارة الدرج اليومي, حسابات العملاء, محافظ إلكترونية, تحويلات بنكية, دفع فوري, جمعيات, DafterPro">
+    <meta name="author" content="DUAT Studio">
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-dark: #115e59;
+            --accent: #f59e0b;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg); color: var(--text); line-height: 1.7; }
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        header h1 { font-size: 2.5rem; margin-bottom: 12px; }
+        header p { font-size: 1.15rem; max-width: 650px; margin: 0 auto 28px; opacity: 0.95; }
+        .btn-store {
+            display: inline-block;
+            background-color: var(--accent);
+            color: #1e293b;
+            font-weight: bold;
+            padding: 14px 32px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+        .btn-store:hover { transform: translateY(-2px); }
+        .container { max-width: 1050px; margin: 0 auto; padding: 50px 20px; }
+        .section-title { text-align: center; font-size: 1.8rem; margin-bottom: 35px; color: var(--primary-dark); }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+        }
+        .card {
+            background: var(--card);
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary);
+        }
+        .card h3 { color: var(--primary-dark); margin-bottom: 10px; font-size: 1.2rem; }
+        .card p { color: var(--muted); font-size: 0.98rem; }
+        .privacy-box {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            border-radius: 14px;
+            padding: 30px;
+            text-align: center;
+            margin-top: 40px;
+        }
+        footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+            font-size: 0.95rem;
+        }
+        footer a { color: #38bdf8; text-decoration: none; margin: 0 10px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>دفتر برو - DafterPro</h1>
+    <p>مساعدك الذكي لإدارة حساباتك اليومية، متابعة الدرج والحصالة، تنظيم معاملات العملاء، وإدارة الجمعيات بكل سهولة وأمان على هاتفك.</p>
+    <!-- استبدل الرابط بالأسفل برابط التطبيق على Google Play عند النشر العام -->
+    <a href="https://play.google.com/store/apps/details?id=com.ramy.dafterpro" class="btn-store" target="_blank">
+        حمّل التطبيق من Google Play
+    </a>
+</header>
+
+<div class="container">
+    <h2 class="section-title">كل ما تحتاجه لإدارة أعمالك في مكان واحد</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>الدرج اليومي والحصالة</h3>
+            <p>سجّل الوارد والمصروفات اليومية لحظة بلحظة، واعرف صافي أرباحك ورصيدك الفعلي في الدرج والحصالة بدقة وسهولة.</p>
+        </div>
+        <div class="card">
+            <h3>كروت العملاء والتحصيل</h3>
+            <p>ملف متكامل لكل عميل ومورد يوضح الرصيد، مواعيد التحصيل، وتنبيهات السداد لضمان متابعة كافة معاملاتك.</p>
+        </div>
+        <div class="card">
+            <h3>دعم كافة البنوك والمحافظ الإلكترونية</h3>
+            <p>سجّل بيانات المحافظ الإلكترونية، تطبيقات الدفع الفوري، والحسابات البنكية لكل عميل لتسهيل التحويلات والمراجعة.</p>
+        </div>
+        <div class="card">
+            <h3>الجمعيات الذكية</h3>
+            <p>نظّم الجمعيات الشهرية، الأقساط، ومواعيد الاستلام لكل مشترك بدقة متناهية وتنبيهات تلقائية.</p>
+        </div>
+        <div class="card">
+            <h3>حماية وخصوصية تامة</h3>
+            <p>قفل التطبيق بالبصمة أو كلمة المرور لحماية بياناتك المالية والتجارية من أي وصول غير مصرح به.</p>
+        </div>
+        <div class="card">
+            <h3>يعمل بدون إنترنت</h3>
+            <p>بياناتك محفوظة على هاتفك وتعمل بكفاءة في أي وقت ومكان مع إمكانية إنشاء نسخ احتياطية آمنة.</p>
+        </div>
+    </div>
+
+    <div class="privacy-box">
+        <h3>خصوصية بياناتك أولويتنا</h3>
+        <p style="margin: 10px 0 15px; color: #065f46;">تطبيق دفتر برو مصمم لحماية بياناتك المالية والتجارية بأعلى معايير الأمان.</p>
+        <a href="privacy.html" style="color: #0f766e; font-weight: bold;">قراءة سياسة الخصوصية الكاملة &larr;</a>
+    </div>
+</div>
+
+<footer>
+    <p>جميع الحقوق محفوظة &copy; 2026 - <strong>DUAT Studio</strong> | تطبيق دفتر برو</p>
+    <p style="margin-top: 8px;">
+        <a href="index.html">الرئيسية</a> |
+        <a href="privacy.html">سياسة الخصوصية</a> |
+        <a href="mailto:support@dafterpro.com">تواصل معنا</a>
+    </p>
+</footer>
+
+</body>
+</html>
