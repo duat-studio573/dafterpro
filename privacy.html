@@ -9,108 +9,104 @@
             --primary: #0f766e;
             --primary-dark: #115e59;
             --navy: #0f294a;
-            --bg: #f8fafc;
-            --card: #ffffff;
             --text: #1e293b;
             --muted: #64748b;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: var(--bg); color: var(--text); line-height: 1.8; }
+        body { background-color: #ffffff; color: var(--text); line-height: 1.85; }
 
+        /* شريط علوي مضغوط في صف واحد على الموبايل والكمبيوتر */
         .top-bar {
             background-color: #ffffff;
-            padding: 14px 24px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+            padding: 10px 18px;
+            border-bottom: 1px solid #e2e8f0;
             position: sticky;
             top: 0;
             z-index: 100;
         }
         .top-bar-inner {
-            max-width: 1050px;
+            max-width: 960px;
             margin: 0 auto;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
+            gap: 10px;
         }
         .brand-logo {
-            height: 68px;
+            height: 52px;
             width: auto;
             display: block;
             object-fit: contain;
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 14px;
         }
         .nav-links a {
             color: var(--navy);
             text-decoration: none;
             font-weight: 600;
-            font-size: 0.98rem;
-            margin-right: 18px;
-            transition: color 0.2s;
+            font-size: 0.92rem;
+            padding: 6px 10px;
+            border-radius: 8px;
+            transition: background-color 0.2s, color 0.2s;
         }
         .nav-links a:hover {
+            background-color: #f1f5f9;
             color: var(--primary);
         }
 
-        .wrapper {
-            max-width: 820px;
-            margin: 35px auto;
-            padding: 0 16px;
-        }
-        .box {
-            background: var(--card);
-            padding: 40px 32px;
-            border-radius: 16px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
-            border-top: 4px solid var(--primary);
+        /* محتوى مفتوح على خلفية بيضاء نظيفة */
+        .content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 28px 20px 60px;
         }
         .policy-header {
             text-align: center;
-            margin-bottom: 28px;
+            margin-bottom: 22px;
         }
         .policy-badge {
             display: inline-block;
             color: var(--primary);
             font-weight: bold;
-            font-size: 0.95rem;
-            margin-bottom: 8px;
-        }
-        .policy-badge::before,
-        .policy-badge::after {
-            content: " — ";
-            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
         }
         h1 {
             color: var(--navy);
-            font-size: 1.9rem;
-            margin-bottom: 10px;
+            font-size: 1.65rem;
+            margin-bottom: 8px;
             line-height: 1.4;
         }
         .meta-info {
             color: var(--muted);
-            font-size: 0.95rem;
+            font-size: 0.9rem;
         }
         .intro-card {
             background-color: #f1f5f9;
-            border-right: 4px solid var(--primary);
-            padding: 20px 22px;
-            border-radius: 12px;
-            margin-bottom: 28px;
-            color: #334155;
-            font-size: 1.02rem;
+            padding: 22px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            color: #1e293b;
+            font-size: 1.05rem;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
         }
         h2 {
-            color: var(--primary-dark);
+            color: var(--navy);
             margin-top: 28px;
-            margin-bottom: 12px;
-            font-size: 1.25rem;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
         }
         p, li {
             color: #334155;
             margin-bottom: 10px;
+            font-size: 1rem;
         }
         ul {
-            padding-right: 22px;
+            padding-right: 20px;
         }
         .email-link {
             color: var(--primary);
@@ -124,37 +120,54 @@
         }
         .back {
             display: inline-block;
-            margin-top: 30px;
-            background-color: #ecfdf5;
-            color: var(--primary-dark);
-            border: 1px solid #a7f3d0;
+            margin-top: 28px;
+            background-color: #f1f5f9;
+            color: var(--navy);
             padding: 10px 20px;
-            border-radius: 8px;
+            border-radius: 10px;
             font-weight: bold;
             text-decoration: none;
-            transition: background-color 0.2s;
+            font-size: 0.95rem;
         }
         .back:hover {
-            background-color: #d1fae5;
+            background-color: #e2e8f0;
+        }
+
+        /* زر تواصل عائم أنيق في الجنب */
+        .floating-contact {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 48px;
+            height: 48px;
+            background-color: var(--primary);
+            color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.35);
+            z-index: 99;
+        }
+        .floating-contact:hover {
+            background-color: var(--primary-dark);
         }
 
         footer {
             background: #0f172a;
             color: #cbd5e1;
             text-align: center;
-            padding: 28px 20px;
-            margin-top: 50px;
-            font-size: 0.95rem;
+            padding: 26px 16px;
+            font-size: 0.9rem;
         }
-        footer a { color: #38bdf8; text-decoration: none; margin: 0 10px; }
+        footer a { color: #38bdf8; text-decoration: none; margin: 0 8px; }
 
-        @media (max-width: 600px) {
-            .top-bar-inner { justify-content: center; }
-            .brand-logo { height: 58px; }
-            .nav-links { width: 100%; text-align: center; margin-top: 4px; }
-            .nav-links a { margin: 0 10px; font-size: 0.92rem; }
-            .box { padding: 28px 20px; }
-            h1 { font-size: 1.55rem; }
+        @media (max-width: 480px) {
+            .brand-logo { height: 44px; }
+            .nav-links { gap: 6px; }
+            .nav-links a { font-size: 0.85rem; padding: 5px 8px; }
+            h1 { font-size: 1.45rem; }
         }
     </style>
 </head>
@@ -172,37 +185,42 @@
     </div>
 </div>
 
-<div class="wrapper">
-    <div class="box">
-        <div class="policy-header">
-            <div class="policy-badge">سياسة الخصوصية</div>
-            <h1>سياسة الخصوصية لتطبيق دفتر برو (DafterPro)</h1>
-            <p class="meta-info"><strong>تاريخ التحديث:</strong> ديسمبر 2026 &nbsp;|&nbsp; <strong>المطور:</strong> DUAT Studio</p>
-        </div>
-
-        <div class="intro-card">
-            نحن في <strong>DUAT Studio</strong> نحترم خصوصيتك ونلتزم بحماية بياناتك الشخصية والمالية عند استخدامك لتطبيق <strong>دفتر برو (DafterPro)</strong>.
-        </div>
-
-        <h2>1. البيانات التي يتم حفظها واستخدامها</h2>
-        <ul>
-            <li><strong>البيانات المالية والحسابات:</strong> جميع السجلات، أسماء العملاء، المبالغ، والجمعيات التي تقوم بإدخالها تُحفظ محلياً على جهازك لتمكينك من إدارة أعمالك، ولا نقوم ببيعها أو مشاركتها مع أي طرف ثالث.</li>
-            <li><strong>جهات الاتصال (اختياري):</strong> عند اختيارك إضافة رقم هاتف عميل من سجل الهاتف، يتيح لك التطبيق اختيار الرقم المحدد فقط دون رفع قائمة جهات الاتصال كاملة إلى أي خوادم خارجية.</li>
-            <li><strong>المصادقة البيومترية (البصمة):</strong> تُستخدم ميزة البصمة لقفل التطبيق وحماية بياناتك محلياً على الهاتف فقط، ولا يتم تخزين بيانات البصمة داخل التطبيق.</li>
-        </ul>
-
-        <h2>2. المشتريات والاشتراكات</h2>
-        <p>تتم معالجة جميع عمليات الدفع والاشتراكات داخل التطبيق عبر نظام الفوترة الرسمي الآمن من <strong>Google Play Billing</strong>، ولا يقوم التطبيق بتخزين بيانات بطاقاتك البنكية.</p>
-
-        <h2>3. أمان البيانات</h2>
-        <p>نطبق إجراءات تقنية لحماية قاعدة بيانات التطبيق على هاتفك، وننصح دائماً بتفعيل قفل التطبيق بالبصمة أو كلمة المرور والاحتفاظ بنسخة احتياطية آمنة لبياناتك.</p>
-
-        <h2>4. التواصل معنا</h2>
-        <p>في حال وجود أي استفسارات بخصوص سياسة الخصوصية، يمكنك التواصل معنا مباشرة عبر البريد الإلكتروني الخاص بالمطور: <a href="mailto:Ramysiad92@gmail.com" class="email-link">Ramysiad92@gmail.com</a></p>
-
-        <a href="index.html" class="back">&rarr; العودة للصفحة الرئيسية</a>
+<div class="content">
+    <div class="policy-header">
+        <div class="policy-badge">— سياسة الخصوصية —</div>
+        <h1>سياسة الخصوصية لتطبيق دفتر برو (DafterPro)</h1>
+        <p class="meta-info"><strong>تاريخ التحديث:</strong> ديسمبر 2026 &nbsp;|&nbsp; <strong>المطور:</strong> DUAT Studio</p>
     </div>
+
+    <div class="intro-card">
+        نحن في <strong>DUAT Studio</strong> نحترم خصوصيتك ونلتزم بحماية بياناتك الشخصية والمالية عند استخدامك لتطبيق <strong>دفتر برو (DafterPro)</strong>.
+    </div>
+
+    <h2>1. البيانات التي يتم حفظها واستخدامها</h2>
+    <ul>
+        <li><strong>البيانات المالية والحسابات:</strong> جميع السجلات، أسماء العملاء، المبالغ، والجمعيات التي تقوم بإدخالها تُحفظ محلياً على جهازك لتمكينك من إدارة أعمالك، ولا نقوم ببيعها أو مشاركتها مع أي طرف ثالث.</li>
+        <li><strong>جهات الاتصال (اختياري):</strong> عند اختيارك إضافة رقم هاتف عميل من سجل الهاتف، يتيح لك التطبيق اختيار الرقم المحدد فقط دون رفع قائمة جهات الاتصال كاملة إلى أي خوادم خارجية.</li>
+        <li><strong>المصادقة البيومترية (البصمة):</strong> تُستخدم ميزة البصمة لقفل التطبيق وحماية بياناتك محلياً على الهاتف فقط، ولا يتم تخزين بيانات البصمة داخل التطبيق.</li>
+    </ul>
+
+    <h2>2. المشتريات والاشتراكات</h2>
+    <p>تتم معالجة جميع عمليات الدفع والاشتراكات داخل التطبيق عبر نظام الفوترة الرسمي الآمن من <strong>Google Play Billing</strong>، ولا يقوم التطبيق بتخزين بيانات بطاقاتك البنكية.</p>
+
+    <h2>3. أمان البيانات</h2>
+    <p>نطبق إجراءات تقنية لحماية قاعدة بيانات التطبيق على هاتفك، وننصح دائماً بتفعيل قفل التطبيق بالبصمة أو كلمة المرور والاحتفاظ بنسخة احتياطية آمنة لبياناتك.</p>
+
+    <h2>4. التواصل معنا</h2>
+    <p>في حال وجود أي استفسارات بخصوص سياسة الخصوصية، يمكنك التواصل معنا مباشرة عبر البريد الإلكتروني الخاص بالمطور: <a href="mailto:Ramysiad92@gmail.com" class="email-link">Ramysiad92@gmail.com</a></p>
+
+    <a href="index.html" class="back">&rarr; العودة للصفحة الرئيسية</a>
 </div>
+
+<a href="mailto:Ramysiad92@gmail.com" class="floating-contact" title="تواصل مع المطور" aria-label="تواصل مع المطور">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+    </svg>
+</a>
 
 <footer>
     <p>جميع الحقوق محفوظة &copy; 2026 - <strong>DUAT Studio</strong> | تطبيق دفتر برو</p>
