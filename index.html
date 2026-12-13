@@ -3,19 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>سياسة الخصوصية - تطبيق دفتر برو (DafterPro)</title>
+    <title>دفتر برو - تطبيق إدارة الحسابات والدرج اليومي والجمعيات</title>
+    <meta name="description" content="تطبيق دفتر برو لإدارة حسابات المحلات والأنشطة التجارية، متابعة الدرج اليومي، الحصالة، كروت العملاء، المحافظ الإلكترونية، التحويلات البنكية، والجمعيات الذكية بكل سهولة وأمان.">
+    <meta name="keywords" content="دفتر برو, تطبيق حسابات, إدارة الدرج اليومي, حسابات العملاء, محافظ إلكترونية, تحويلات بنكية, دفع فوري, جمعيات, DafterPro">
+    <meta name="author" content="DUAT Studio">
+    <meta name="google-site-verification" content="ADK--hQmG_PMaLi75-agidttlMfbsZS2FZ9tbGrgS2k" />
     <style>
         :root {
             --primary: #0f766e;
             --primary-dark: #115e59;
             --navy: #0f294a;
+            --accent: #f59e0b;
+            --bg: #ffffff;
+            --card: #f8fafc;
             --text: #1e293b;
             --muted: #64748b;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: #ffffff; color: var(--text); line-height: 1.85; }
+        body { background-color: var(--bg); color: var(--text); line-height: 1.75; }
 
-        /* شريط علوي مضغوط في صف واحد على الموبايل والكمبيوتر */
+        /* شريط علوي مضغوط في صف واحد موحد مع صفحة الخصوصية */
         .top-bar {
             background-color: #ffffff;
             padding: 10px 18px;
@@ -57,83 +64,54 @@
             color: var(--primary);
         }
 
-        /* محتوى مفتوح على خلفية بيضاء نظيفة */
-        .content {
-            max-width: 780px;
-            margin: 0 auto;
-            padding: 28px 20px 60px;
-        }
-        .policy-header {
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            padding: 48px 20px;
             text-align: center;
-            margin-bottom: 22px;
         }
-        .policy-badge {
+        header h1 { font-size: 2.15rem; margin-bottom: 12px; }
+        header p { font-size: 1.1rem; max-width: 650px; margin: 0 auto 26px; opacity: 0.95; }
+        .btn-store {
             display: inline-block;
-            color: var(--primary);
-            font-weight: bold;
-            font-size: 0.9rem;
-            margin-bottom: 6px;
-        }
-        h1 {
-            color: var(--navy);
-            font-size: 1.65rem;
-            margin-bottom: 8px;
-            line-height: 1.4;
-        }
-        .meta-info {
-            color: var(--muted);
-            font-size: 0.9rem;
-        }
-        .intro-card {
-            background-color: #f1f5f9;
-            padding: 22px;
-            border-radius: 16px;
-            margin-bottom: 30px;
+            background-color: var(--accent);
             color: #1e293b;
-            font-size: 1.05rem;
-            text-align: center;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
-        }
-        h2 {
-            color: var(--navy);
-            margin-top: 28px;
-            margin-bottom: 10px;
-            font-size: 1.2rem;
-        }
-        p, li {
-            color: #334155;
-            margin-bottom: 10px;
-            font-size: 1rem;
-        }
-        ul {
-            padding-right: 20px;
-        }
-        .email-link {
-            color: var(--primary);
             font-weight: bold;
-            direction: ltr;
-            display: inline-block;
-            text-decoration: none;
-        }
-        .email-link:hover {
-            text-decoration: underline;
-        }
-        .back {
-            display: inline-block;
-            margin-top: 28px;
-            background-color: #f1f5f9;
-            color: var(--navy);
-            padding: 10px 20px;
+            padding: 14px 32px;
             border-radius: 10px;
-            font-weight: bold;
             text-decoration: none;
-            font-size: 0.95rem;
+            font-size: 1.08rem;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
         }
-        .back:hover {
-            background-color: #e2e8f0;
+        .btn-store:hover { transform: translateY(-2px); }
+
+        .container { max-width: 960px; margin: 0 auto; padding: 45px 20px; }
+        .section-title { text-align: center; font-size: 1.65rem; margin-bottom: 32px; color: var(--navy); }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: var(--card);
+            padding: 24px;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid var(--primary);
+        }
+        .card h3 { color: var(--navy); margin-bottom: 8px; font-size: 1.15rem; }
+        .card p { color: var(--muted); font-size: 0.96rem; }
+
+        .privacy-box {
+            background: #f1f5f9;
+            border-radius: 16px;
+            padding: 28px 20px;
+            text-align: center;
+            margin-top: 38px;
         }
 
-        /* زر تواصل عائم أنيق في الجنب */
+        /* زر تواصل عائم موحد */
         .floating-contact {
             position: fixed;
             bottom: 20px;
@@ -159,6 +137,7 @@
             color: #cbd5e1;
             text-align: center;
             padding: 26px 16px;
+            margin-top: 40px;
             font-size: 0.9rem;
         }
         footer a { color: #38bdf8; text-decoration: none; margin: 0 8px; }
@@ -167,7 +146,8 @@
             .brand-logo { height: 44px; }
             .nav-links { gap: 6px; }
             .nav-links a { font-size: 0.85rem; padding: 5px 8px; }
-            h1 { font-size: 1.45rem; }
+            header h1 { font-size: 1.75rem; }
+            header p { font-size: 1rem; }
         }
     </style>
 </head>
@@ -185,34 +165,48 @@
     </div>
 </div>
 
-<div class="content">
-    <div class="policy-header">
-        <div class="policy-badge">— سياسة الخصوصية —</div>
-        <h1>سياسة الخصوصية لتطبيق دفتر برو (DafterPro)</h1>
-        <p class="meta-info"><strong>تاريخ التحديث:</strong> ديسمبر 2026 &nbsp;|&nbsp; <strong>المطور:</strong> DUAT Studio</p>
+<header>
+    <h1>دفتر برو - DafterPro</h1>
+    <p>مساعدك الذكي لإدارة حساباتك اليومية، متابعة الدرج والحصالة، تنظيم معاملات العملاء، وإدارة الجمعيات بكل سهولة وأمان على هاتفك.</p>
+    <a href="https://play.google.com/store/apps/details?id=com.ramy.dafterpro" class="btn-store" target="_blank">
+        حمّل التطبيق من Google Play
+    </a>
+</header>
+
+<div class="container">
+    <h2 class="section-title">كل ما تحتاجه لإدارة أعمالك في مكان واحد</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>الدرج اليومي والحصالة</h3>
+            <p>سجّل الوارد والمصروفات اليومية لحظة بلحظة، واعرف صافي أرباحك ورصيدك الفعلي في الدرج والحصالة بدقة وسهولة.</p>
+        </div>
+        <div class="card">
+            <h3>كروت العملاء والتحصيل</h3>
+            <p>ملف متكامل لكل عميل ومورد يوضح الرصيد، مواعيد التحصيل، وتنبيهات السداد لضمان متابعة كافة معاملاتك.</p>
+        </div>
+        <div class="card">
+            <h3>دعم كافة البنوك والمحافظ الإلكترونية</h3>
+            <p>سجّل بيانات المحافظ الإلكترونية، تطبيقات الدفع الفوري، والحسابات البنكية لكل عميل لتسهيل التحويلات والمراجعة.</p>
+        </div>
+        <div class="card">
+            <h3>الجمعيات الذكية</h3>
+            <p>نظّم الجمعيات الشهرية، الأقساط، ومواعيد الاستلام لكل مشترك بدقة متناهية وتنبيهات تلقائية.</p>
+        </div>
+        <div class="card">
+            <h3>حماية وخصوصية تامة</h3>
+            <p>قفل التطبيق بالبصمة أو كلمة المرور لحماية بياناتك المالية والتجارية من أي وصول غير مصرح به.</p>
+        </div>
+        <div class="card">
+            <h3>يعمل بدون إنترنت</h3>
+            <p>بياناتك محفوظة على هاتفك وتعمل بكفاءة في أي وقت ومكان مع إمكانية إنشاء نسخ احتياطية آمنة.</p>
+        </div>
     </div>
 
-    <div class="intro-card">
-        نحن في <strong>DUAT Studio</strong> نحترم خصوصيتك ونلتزم بحماية بياناتك الشخصية والمالية عند استخدامك لتطبيق <strong>دفتر برو (DafterPro)</strong>.
+    <div class="privacy-box">
+        <h3 style="color: var(--navy);">خصوصية بياناتك أولويتنا</h3>
+        <p style="margin: 10px 0 15px; color: var(--muted);">تطبيق دفتر برو مصمم لحماية بياناتك المالية والتجارية بأعلى معايير الأمان.</p>
+        <a href="privacy.html" style="color: var(--primary); font-weight: bold; text-decoration: none;">قراءة سياسة الخصوصية الكاملة &larr;</a>
     </div>
-
-    <h2>1. البيانات التي يتم حفظها واستخدامها</h2>
-    <ul>
-        <li><strong>البيانات المالية والحسابات:</strong> جميع السجلات، أسماء العملاء، المبالغ، والجمعيات التي تقوم بإدخالها تُحفظ محلياً على جهازك لتمكينك من إدارة أعمالك، ولا نقوم ببيعها أو مشاركتها مع أي طرف ثالث.</li>
-        <li><strong>جهات الاتصال (اختياري):</strong> عند اختيارك إضافة رقم هاتف عميل من سجل الهاتف، يتيح لك التطبيق اختيار الرقم المحدد فقط دون رفع قائمة جهات الاتصال كاملة إلى أي خوادم خارجية.</li>
-        <li><strong>المصادقة البيومترية (البصمة):</strong> تُستخدم ميزة البصمة لقفل التطبيق وحماية بياناتك محلياً على الهاتف فقط، ولا يتم تخزين بيانات البصمة داخل التطبيق.</li>
-    </ul>
-
-    <h2>2. المشتريات والاشتراكات</h2>
-    <p>تتم معالجة جميع عمليات الدفع والاشتراكات داخل التطبيق عبر نظام الفوترة الرسمي الآمن من <strong>Google Play Billing</strong>، ولا يقوم التطبيق بتخزين بيانات بطاقاتك البنكية.</p>
-
-    <h2>3. أمان البيانات</h2>
-    <p>نطبق إجراءات تقنية لحماية قاعدة بيانات التطبيق على هاتفك، وننصح دائماً بتفعيل قفل التطبيق بالبصمة أو كلمة المرور والاحتفاظ بنسخة احتياطية آمنة لبياناتك.</p>
-
-    <h2>4. التواصل معنا</h2>
-    <p>في حال وجود أي استفسارات بخصوص سياسة الخصوصية، يمكنك التواصل معنا مباشرة عبر البريد الإلكتروني الخاص بالمطور: <a href="mailto:Ramysiad92@gmail.com" class="email-link">Ramysiad92@gmail.com</a></p>
-
-    <a href="index.html" class="back">&rarr; العودة للصفحة الرئيسية</a>
 </div>
 
 <a href="mailto:Ramysiad92@gmail.com" class="floating-contact" title="تواصل مع المطور" aria-label="تواصل مع المطور">
