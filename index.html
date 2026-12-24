@@ -532,4 +532,95 @@ const translations = {
         cards: [
             { title: "Günlük Kasa ve Kumbara", desc: "Günlük gelir ve giderleri anında kaydedin, net kârınızı ve gerçek kasa bakiyenizi kolayca takip edin." },
             { title: "Müşteri Kartları ve Tahsilat", desc: "Her müşteri ve tedarikçi için bakiyeyi, tahsilat tarihlerini ve ödeme hatırlatıcılarını gösteren eksiksiz profil." },
-            { title: "Banka ve E-Cüzdan Desteği",
+            { title: "Banka ve E-Cüzdan Desteği", desc: "Transferleri kolaylaştırmak için her müşterinin e-cüzdan, anlık ödeme ve banka hesabı bilgilerini kaydedin." },
+            { title: "Akıllı Tasarruf Grupları", desc: "Aylık tasarruf gruplarını, taksitleri ve her üyenin ödeme alma tarihlerini otomatik uyarılarla düzenleyin." },
+            { title: "Tam Gizlilik ve Koruma", desc: "Finansal ve ticari verilerinizi yetkisiz erişime karşı korumak için uygulamayı parmak izi veya şifreyle kilitleyin." },
+            { title: "İnternetsiz Çalışır", desc: "Verileriniz telefonunuzda güvenle saklanır ve internet olmadan her yerde çalışır; isteğe bağlı güvenli yedekleme sunar." }
+        ],
+        privacyBoxTitle: "Veri Gizliliğiniz Önceliğimizdir",
+        privacyBoxDesc: "DafterPro, finansal ve ticari verilerinizi en yüksek güvenlik standartlarıyla korumak için tasarlanmıştır.",
+        privacyBoxLink: "Tam Gizlilik Politikasını Okuyun &rarr;",
+        footer: `
+            <p>Tüm Hakları Saklıdır &copy; 2026 - <strong>DUAT Studio</strong> | DafterPro Uygulaması</p>
+            <p style="margin-top: 8px;">
+                <a href="index.html">Ana Sayfa</a> |
+                <a href="privacy.html">Gizlilik Politikası</a> |
+                <a href="mailto:Ramysiad92@gmail.com">İletişim</a>
+            </p>
+        `
+    }
+};
+
+function detectLanguage() {
+    try {
+        const saved = localStorage.getItem("dafterpro_lang");
+        if (saved && translations[saved]) return saved;
+    } catch (e) {}
+
+    const langs = navigator.languages && navigator.languages.length
+        ? navigator.languages
+        : [navigator.language || "ar"];
+
+    for (const raw of langs) {
+        const clean = raw.trim();
+        if (translations[clean]) return clean;
+
+        const lower = clean.toLowerCase();
+        if (lower.startsWith("ar")) return "ar";
+        if (lower.startsWith("id") || lower.startsWith("in")) return "id";
+        if (lower === "pt-pt") return "pt-PT";
+        if (lower.startsWith("pt")) return "pt-BR";
+        if (lower.startsWith("es")) return "es-419";
+        if (lower.startsWith("fr")) return "fr-FR";
+        if (lower.startsWith("hi")) return "hi-IN";
+        if (lower.startsWith("de")) return "de-DE";
+        if (lower.startsWith("tr")) return "tr-TR";
+        if (lower.startsWith("en")) return "en-US";
+    }
+    return "en-US";
+}
+
+function applyLanguage(code, saveChoice = false) {
+    const data = translations[code] || translations["ar"];
+    if (saveChoice) {
+        try { localStorage.setItem("dafterpro_lang", code); } catch (e) {}
+    }
+
+    document.documentElement.lang = code;
+    document.documentElement.dir = data.dir;
+    document.title = data.pageTitle;
+    document.getElementById("navHome").textContent = data.navHome;
+    document.getElementById("navPrivacy").textContent = data.navPrivacy;
+    document.getElementById("heroTitle").textContent = data.heroTitle;
+    document.getElementById("heroDesc").textContent = data.heroDesc;
+    document.getElementById("storeBtn").textContent = data.storeBtn;
+    document.getElementById("sectionTitle").textContent = data.sectionTitle;
+    document.getElementById("privacyBoxTitle").textContent = data.privacyBoxTitle;
+    document.getElementById("privacyBoxDesc").textContent = data.privacyBoxDesc;
+    document.getElementById("privacyBoxLink").innerHTML = data.privacyBoxLink;
+    document.getElementById("floatingContact").title = data.contactTitle;
+    document.getElementById("floatingContact").setAttribute("aria-label", data.contactTitle);
+    document.getElementById("footerContent").innerHTML = data.footer;
+
+    const grid = document.getElementById("featuresGrid");
+    grid.innerHTML = data.cards.map(c => `
+        <div class="card">
+            <h3>${c.title}</h3>
+            <p>${c.desc}</p>
+        </div>
+    `).join("");
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === code);
+    });
+}
+
+document.querySelectorAll(".lang-btn").forEach(btn => {
+    btn.addEventListener("click", () => applyLanguage(btn.dataset.lang, true));
+});
+
+applyLanguage(detectLanguage(), false);
+</script>
+
+</body>
+</html>
