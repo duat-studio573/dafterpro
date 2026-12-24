@@ -64,6 +64,41 @@
             color: var(--primary);
         }
 
+        /* شريط اختيار اللغة */
+        .lang-strip {
+            background-color: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 10px 14px;
+        }
+        .lang-bar {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+            direction: ltr;
+        }
+        .lang-btn {
+            background-color: #ffffff;
+            color: var(--navy);
+            border: 1px solid #cbd5e1;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .lang-btn:hover {
+            background-color: #e2e8f0;
+        }
+        .lang-btn.active {
+            background-color: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
         header {
             background: linear-gradient(135deg, var(--primary), var(--primary-dark));
             color: #fff;
@@ -128,6 +163,10 @@
             box-shadow: 0 4px 12px rgba(15, 118, 110, 0.35);
             z-index: 99;
         }
+        html[dir="ltr"] .floating-contact {
+            left: auto;
+            right: 20px;
+        }
         .floating-contact:hover {
             background-color: var(--primary-dark);
         }
@@ -156,74 +195,341 @@
 <div class="top-bar">
     <div class="top-bar-inner">
         <a href="index.html">
-            <img src="Logo.png" alt="شعار دفتر برو - DafterPro" class="brand-logo">
+            <img src="Logo.png" alt="DafterPro Logo" class="brand-logo">
         </a>
         <nav class="nav-links">
-            <a href="index.html">الرئيسية</a>
-            <a href="privacy.html">سياسة الخصوصية</a>
+            <a href="index.html" id="navHome">الرئيسية</a>
+            <a href="privacy.html" id="navPrivacy">سياسة الخصوصية</a>
         </nav>
     </div>
 </div>
 
+<div class="lang-strip">
+    <div class="lang-bar" id="langBar">
+        <button class="lang-btn" data-lang="ar">العربية</button>
+        <button class="lang-btn" data-lang="en-US">English (US)</button>
+        <button class="lang-btn" data-lang="id">Indonesia</button>
+        <button class="lang-btn" data-lang="es-419">Español (LatAm)</button>
+        <button class="lang-btn" data-lang="pt-BR">Português (BR)</button>
+        <button class="lang-btn" data-lang="pt-PT">Português (PT)</button>
+        <button class="lang-btn" data-lang="fr-FR">Français</button>
+        <button class="lang-btn" data-lang="hi-IN">हिन्दी</button>
+        <button class="lang-btn" data-lang="de-DE">Deutsch</button>
+        <button class="lang-btn" data-lang="tr-TR">Türkçe</button>
+    </div>
+</div>
+
 <header>
-    <h1>دفتر برو - DafterPro</h1>
-    <p>مساعدك الذكي لإدارة حساباتك اليومية، متابعة الدرج والحصالة، تنظيم معاملات العملاء، وإدارة الجمعيات بكل سهولة وأمان على هاتفك.</p>
-    <a href="https://play.google.com/store/apps/details?id=com.ramy.dafterpro" class="btn-store" target="_blank">
+    <h1 id="heroTitle">دفتر برو - DafterPro</h1>
+    <p id="heroDesc">مساعدك الذكي لإدارة حساباتك اليومية، متابعة الدرج والحصالة، تنظيم معاملات العملاء، وإدارة الجمعيات بكل سهولة وأمان على هاتفك.</p>
+    <a href="https://play.google.com/store/apps/details?id=com.ramy.dafterpro" class="btn-store" id="storeBtn" target="_blank">
         حمّل التطبيق من Google Play
     </a>
 </header>
 
 <div class="container">
-    <h2 class="section-title">كل ما تحتاجه لإدارة أعمالك في مكان واحد</h2>
-    <div class="grid">
-        <div class="card">
-            <h3>الدرج اليومي والحصالة</h3>
-            <p>سجّل الوارد والمصروفات اليومية لحظة بلحظة، واعرف صافي أرباحك ورصيدك الفعلي في الدرج والحصالة بدقة وسهولة.</p>
-        </div>
-        <div class="card">
-            <h3>كروت العملاء والتحصيل</h3>
-            <p>ملف متكامل لكل عميل ومورد يوضح الرصيد، مواعيد التحصيل، وتنبيهات السداد لضمان متابعة كافة معاملاتك.</p>
-        </div>
-        <div class="card">
-            <h3>دعم كافة البنوك والمحافظ الإلكترونية</h3>
-            <p>سجّل بيانات المحافظ الإلكترونية، تطبيقات الدفع الفوري، والحسابات البنكية لكل عميل لتسهيل التحويلات والمراجعة.</p>
-        </div>
-        <div class="card">
-            <h3>الجمعيات الذكية</h3>
-            <p>نظّم الجمعيات الشهرية، الأقساط، ومواعيد الاستلام لكل مشترك بدقة متناهية وتنبيهات تلقائية.</p>
-        </div>
-        <div class="card">
-            <h3>حماية وخصوصية تامة</h3>
-            <p>قفل التطبيق بالبصمة أو كلمة المرور لحماية بياناتك المالية والتجارية من أي وصول غير مصرح به.</p>
-        </div>
-        <div class="card">
-            <h3>يعمل بدون إنترنت</h3>
-            <p>بياناتك محفوظة على هاتفك وتعمل بكفاءة في أي وقت ومكان مع إمكانية إنشاء نسخ احتياطية آمنة.</p>
-        </div>
-    </div>
+    <h2 class="section-title" id="sectionTitle">كل ما تحتاجه لإدارة أعمالك في مكان واحد</h2>
+    <div class="grid" id="featuresGrid"></div>
 
     <div class="privacy-box">
-        <h3 style="color: var(--navy);">خصوصية بياناتك أولويتنا</h3>
-        <p style="margin: 10px 0 15px; color: var(--muted);">تطبيق دفتر برو مصمم لحماية بياناتك المالية والتجارية بأعلى معايير الأمان.</p>
-        <a href="privacy.html" style="color: var(--primary); font-weight: bold; text-decoration: none;">قراءة سياسة الخصوصية الكاملة &larr;</a>
+        <h3 style="color: var(--navy);" id="privacyBoxTitle">خصوصية بياناتك أولويتنا</h3>
+        <p style="margin: 10px 0 15px; color: var(--muted);" id="privacyBoxDesc">تطبيق دفتر برو مصمم لحماية بياناتك المالية والتجارية بأعلى معايير الأمان.</p>
+        <a href="privacy.html" id="privacyBoxLink" style="color: var(--primary); font-weight: bold; text-decoration: none;">قراءة سياسة الخصوصية الكاملة &larr;</a>
     </div>
 </div>
 
-<a href="mailto:Ramysiad92@gmail.com" class="floating-contact" title="تواصل مع المطور" aria-label="تواصل مع المطور">
+<a href="mailto:Ramysiad92@gmail.com" class="floating-contact" id="floatingContact" title="تواصل مع المطور" aria-label="تواصل مع المطور">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <rect x="2" y="4" width="20" height="16" rx="2"></rect>
         <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
     </svg>
 </a>
 
-<footer>
-    <p>جميع الحقوق محفوظة &copy; 2026 - <strong>DUAT Studio</strong> | تطبيق دفتر برو</p>
-    <p style="margin-top: 8px;">
-        <a href="index.html">الرئيسية</a> |
-        <a href="privacy.html">سياسة الخصوصية</a> |
-        <a href="mailto:Ramysiad92@gmail.com">تواصل معنا</a>
-    </p>
-</footer>
+<footer id="footerContent"></footer>
 
-</body>
-</html>
+<script>
+const translations = {
+    "ar": {
+        dir: "rtl",
+        pageTitle: "دفتر برو - تطبيق إدارة الحسابات والدرج اليومي والجمعيات",
+        navHome: "الرئيسية",
+        navPrivacy: "سياسة الخصوصية",
+        contactTitle: "تواصل مع المطور",
+        heroTitle: "دفتر برو - DafterPro",
+        heroDesc: "مساعدك الذكي لإدارة حساباتك اليومية، متابعة الدرج والحصالة، تنظيم معاملات العملاء، وإدارة الجمعيات بكل سهولة وأمان على هاتفك.",
+        storeBtn: "حمّل التطبيق من Google Play",
+        sectionTitle: "كل ما تحتاجه لإدارة أعمالك في مكان واحد",
+        cards: [
+            { title: "الدرج اليومي والحصالة", desc: "سجّل الوارد والمصروفات اليومية لحظة بلحظة، واعرف صافي أرباحك ورصيدك الفعلي في الدرج والحصالة بدقة وسهولة." },
+            { title: "كروت العملاء والتحصيل", desc: "ملف متكامل لكل عميل ومورد يوضح الرصيد، مواعيد التحصيل، وتنبيهات السداد لضمان متابعة كافة معاملاتك." },
+            { title: "دعم كافة البنوك والمحافظ الإلكترونية", desc: "سجّل بيانات المحافظ الإلكترونية، تطبيقات الدفع الفوري، والحسابات البنكية لكل عميل لتسهيل التحويلات والمراجعة." },
+            { title: "الجمعيات الذكية", desc: "نظّم الجمعيات الشهرية، الأقساط، ومواعيد الاستلام لكل مشترك بدقة متناهية وتنبيهات تلقائية." },
+            { title: "حماية وخصوصية تامة", desc: "قفل التطبيق بالبصمة أو كلمة المرور لحماية بياناتك المالية والتجارية من أي وصول غير مصرح به." },
+            { title: "يعمل بدون إنترنت", desc: "بياناتك محفوظة على هاتفك وتعمل بكفاءة في أي وقت ومكان مع إمكانية إنشاء نسخ احتياطية آمنة." }
+        ],
+        privacyBoxTitle: "خصوصية بياناتك أولويتنا",
+        privacyBoxDesc: "تطبيق دفتر برو مصمم لحماية بياناتك المالية والتجارية بأعلى معايير الأمان.",
+        privacyBoxLink: "قراءة سياسة الخصوصية الكاملة &larr;",
+        footer: `
+            <p>جميع الحقوق محفوظة &copy; 2026 - <strong>DUAT Studio</strong> | تطبيق دفتر برو</p>
+            <p style="margin-top: 8px;">
+                <a href="index.html">الرئيسية</a> |
+                <a href="privacy.html">سياسة الخصوصية</a> |
+                <a href="mailto:Ramysiad92@gmail.com">تواصل معنا</a>
+            </p>
+        `
+    },
+    "en-US": {
+        dir: "ltr",
+        pageTitle: "DafterPro - Ledger, Daily Cash Drawer & Savings Groups App",
+        navHome: "Home",
+        navPrivacy: "Privacy Policy",
+        contactTitle: "Contact Developer",
+        heroTitle: "DafterPro - Ledger & CashBook",
+        heroDesc: "Your smart assistant to manage daily accounts, track your cash drawer and savings, organize customer transactions, and run savings groups easily and securely on your phone.",
+        storeBtn: "Get it on Google Play",
+        sectionTitle: "Everything you need to manage your business in one place",
+        cards: [
+            { title: "Daily Cash Drawer & Savings", desc: "Record daily income and expenses in real time, and track your net profit and actual drawer balance accurately." },
+            { title: "Customer Cards & Collections", desc: "A complete profile for every customer and supplier showing balances, due dates, and payment reminders." },
+            { title: "Banks & E-Wallets Support", desc: "Save e-wallet details, instant payment apps, and bank accounts for each customer to simplify transfers and tracking." },
+            { title: "Smart Savings Groups", desc: "Organize rotating savings circles, installments, and payout dates for every member with automatic alerts." },
+            { title: "Complete Privacy & Protection", desc: "Lock the app with fingerprint or password to protect your financial and business data from unauthorized access." },
+            { title: "Works Offline", desc: "Your data stays safely on your phone and works reliably anywhere without internet, with optional secure backups." }
+        ],
+        privacyBoxTitle: "Your Data Privacy Comes First",
+        privacyBoxDesc: "DafterPro is built to safeguard your financial and business records with top security standards.",
+        privacyBoxLink: "Read Full Privacy Policy &rarr;",
+        footer: `
+            <p>All Rights Reserved &copy; 2026 - <strong>DUAT Studio</strong> | DafterPro App</p>
+            <p style="margin-top: 8px;">
+                <a href="index.html">Home</a> |
+                <a href="privacy.html">Privacy Policy</a> |
+                <a href="mailto:Ramysiad92@gmail.com">Contact Us</a>
+            </p>
+        `
+    },
+    "id": {
+        dir: "ltr",
+        pageTitle: "DafterPro - Aplikasi Buku Kas, Kas Harian & Arisan",
+        navHome: "Beranda",
+        navPrivacy: "Kebijakan Privasi",
+        contactTitle: "Hubungi Pengembang",
+        heroTitle: "DafterPro - Buku Kas & Utang",
+        heroDesc: "Asisten cerdas Anda untuk mengelola pembukuan harian, memantau kas harian dan tabungan, mengatur transaksi pelanggan, serta mengelola kelompok arisan dengan mudah dan aman.",
+        storeBtn: "Unduh di Google Play",
+        sectionTitle: "Semua yang Anda butuhkan untuk mengelola bisnis di satu tempat",
+        cards: [
+            { title: "Kas Harian & Tabungan", desc: "Catat pemasukan dan pengeluaran harian secara langsung, serta pantau laba bersih dan saldo kas aktual Anda dengan akurat." },
+            { title: "Kartu Pelanggan & Penagihan", desc: "Profil lengkap setiap pelanggan dan pemasok yang menampilkan saldo, tanggal jatuh tempo, dan pengingat pembayaran." },
+            { title: "Dukungan Bank & E-Wallet", desc: "Simpan detail dompet digital, aplikasi pembayaran instan, dan rekening bank setiap pelanggan untuk memudahkan transfer." },
+            { title: "Kelompok Arisan Cerdas", desc: "Atur arisan bulanan, cicilan, dan jadwal penerimaan setiap anggota secara akurat dengan pengingat otomatis." },
+            { title: "Privasi & Keamanan Penuh", desc: "Kunci aplikasi dengan sidik jari atau kata sandi untuk melindungi data keuangan Anda dari akses tidak sah." },
+            { title: "Bekerja Tanpa Internet", desc: "Data tersimpan aman di ponsel Anda dan berjalan lancar kapan saja tanpa internet, lengkap dengan opsi cadangan aman." }
+        ],
+        privacyBoxTitle: "Privasi Data Anda Prioritas Kami",
+        privacyBoxDesc: "DafterPro dirancang untuk melindungi catatan keuangan dan bisnis Anda dengan standar keamanan tinggi.",
+        privacyBoxLink: "Baca Kebijakan Privasi Lengkap &rarr;",
+        footer: `
+            <p>Hak Cipta Dilindungi &copy; 2026 - <strong>DUAT Studio</strong> | Aplikasi DafterPro</p>
+            <p style="margin-top: 8px;">
+                <a href="index.html">Beranda</a> |
+                <a href="privacy.html">Kebijakan Privasi</a> |
+                <a href="mailto:Ramysiad92@gmail.com">Hubungi Kami</a>
+            </p>
+        `
+    },
+    "es-419": {
+        dir: "ltr",
+        pageTitle: "DafterPro - App de Contabilidad, Caja Diaria y Grupos de Ahorro",
+        navHome: "Inicio",
+        navPrivacy: "Política de Privacidad",
+        contactTitle: "Contactar al desarrollador",
+        heroTitle: "DafterPro - Libro Contable y Caja",
+        heroDesc: "Tu asistente inteligente para gestionar cuentas diarias, controlar tu caja y ahorros, organizar transacciones de clientes y administrar grupos de ahorro de forma fácil y segura.",
+        storeBtn: "Disponible en Google Play",
+        sectionTitle: "Todo lo que necesitas para administrar tu negocio en un solo lugar",
+        cards: [
+            { title: "Caja Diaria y Ahorros", desc: "Registra ingresos y gastos diarios al instante y conoce tus ganancias netas y saldo real con total precisión." },
+            { title: "Fichas de Clientes y Cobros", desc: "Un perfil completo para cada cliente y proveedor con saldos, fechas de cobro y recordatorios de pago." },
+            { title: "Soporte para Bancos y Billeteras", desc: "Guarda datos de billeteras digitales, pagos instantáneos y cuentas bancarias de cada cliente para facilitar transferencias." },
+            { title: "Grupos de Ahorro Inteligentes", desc: "Organiza tandas o grupos de ahorro, cuotas y fechas de entrega para cada participante con alertas automáticas." },
+            { title: "Privacidad y Protección Total", desc: "Bloquea la aplicación con huella digital o contraseña para proteger tus datos financieros y comerciales." },
+            { title: "Funciona sin Internet", desc: "Tus datos se guardan en tu teléfono y funcionan sin conexión en cualquier lugar, con copias de seguridad opcionales." }
+        ],
+        privacyBoxTitle: "La privacidad de tus datos es nuestra prioridad",
+        privacyBoxDesc: "DafterPro está diseñado para proteger tu información financiera y comercial con los más altos estándares.",
+        privacyBoxLink: "Leer la Política de Privacidad completa &rarr;",
+        footer: `
+            <p>Todos los derechos reservados &copy; 2026 - <strong>DUAT Studio</strong> | Aplicación DafterPro</p>
+            <p style="margin-top: 8px;">
+                <a href="index.html">Inicio</a> |
+                <a href="privacy.html">Política de Privacidad</a> |
+                <a href="mailto:Ramysiad92@gmail.com">Contáctanos</a>
+            </p>
+        `
+    },
+    "pt-BR": {
+        dir: "ltr",
+        pageTitle: "DafterPro - App de Contabilidade, Caixa Diário e Grupos de Poupança",
+        navHome: "Início",
+        navPrivacy: "Política de Privacidade",
+        contactTitle: "Contatar o desenvolvedor",
+        heroTitle: "DafterPro - Livro Caixa e Contas",
+        heroDesc: "Seu assistente inteligente para gerenciar contas diárias, acompanhar seu caixa e economias, organizar clientes e administrar grupos de poupança com facilidade e segurança.",
+        storeBtn: "Disponível no Google Play",
+        sectionTitle: "Tudo o que você precisa para gerenciar seu negócio em um só lugar",
+        cards: [
+            { title: "Caixa Diário e Economias", desc: "Registre entradas e despesas diárias em tempo real e acompanhe seu lucro líquido e saldo real com precisão." },
+            { title: "Fichas de Clientes e Cobranças", desc: "Perfil completo de cada cliente e fornecedor mostrando saldos, datas de cobrança e lembretes de pagamento." },
+            { title: "Suporte a Bancos e Carteiras Digitais", desc: "Salve dados de carteiras digitais, pagamentos instantâneos e contas bancárias de cada cliente para facilitar transferências." },
+            { title: "Grupos de Poupança Inteligentes", desc: "Organize consórcios e grupos de poupança, parcelas e datas de recebimento de cada participante com alertas automáticos." },
+            { title: "Privacidade e Proteção Total", desc: "Bloqueie o aplicativo com impressão digital ou senha para proteger seus dados financeiros contra acesso não autorizado." },
+            { title: "Funciona Offline", desc: "Seus dados ficam salvos no celular e funcionam sem internet a qualquer hora, com opção de backup seguro." }
+        ],
+        privacyBoxTitle: "A privacidade dos seus dados é nossa prioridade",
+        privacyBoxDesc: "O DafterPro foi criado para proteger seus registros financeiros e comerciais com máxima segurança.",
+        privacyBoxLink: "Ler a Política de Privacidade completa &rarr;",
+        footer: `
+            <p>Todos os direitos reservados &copy; 2026 - <strong>DUAT Studio</strong> | Aplicativo DafterPro</p>
+            <p style="margin-top: 8px;">
+                <a href="index.html">Início</a> |
+                <a href="privacy.html">Política de Privacidade</a> |
+                <a href="mailto:Ramysiad92@gmail.com">Contato</a>
+            </p>
+        `
+    },
+    "pt-PT": {
+        dir: "ltr",
+        pageTitle: "DafterPro - App de Contabilidade, Caixa Diária e Grupos de Poupança",
+        navHome: "Início",
+        navPrivacy: "Política de Privacidade",
+        contactTitle: "Contactar o programador",
+        heroTitle: "DafterPro - Livro de Caixa e Contas",
+        heroDesc: "O seu assistente inteligente para gerir contas diárias, acompanhar a caixa e poupanças, organizar transações de clientes e gerir grupos de poupança com facilidade e segurança.",
+        storeBtn: "Disponível no Google Play",
+        sectionTitle: "Tudo o que precisa para gerir o seu negócio num só lugar",
+        cards: [
+            { title: "Caixa Diária e Poupanças", desc: "Registe entradas e despesas diárias ao momento e acompanhe o seu lucro líquido e saldo real com rigor." },
+            { title: "Fichas de Clientes e Cobranças", desc: "Perfil completo para cada cliente e fornecedor com saldos, datas de cobrança e lembretes de pagamento." },
+            { title: "Suporte para Bancos e Carteiras Digitais", desc: "Guarde dados de carteiras digitais, pagamentos imediatos e contas bancárias de cada cliente para facilitar transferências." },
+            { title: "Grupos de Poupança Inteligentes", desc: "Organize grupos de poupança mensais, prestações e datas de receção de cada participante com alertas automáticos." },
+            { title: "Privacidade e Proteção Total", desc: "Bloqueie a aplicação com impressão digital ou palavra-passe para proteger os seus dados financeiros." },
+            { title: "Funciona sem Internet", desc: "Os seus dados ficam guardados no telemóvel e funcionam sem ligação à internet, com cópias de segurança opcionais." }
+        ],
+        privacyBoxTitle: "A privacidade dos seus dados é a nossa prioridade",
+        privacyBoxDesc: "O DafterPro foi concebido para proteger os seus registos financeiros e comerciais com elevada segurança.",
+        privacyBoxLink: "Ler a Política de Privacidade completa &rarr;",
+        footer: `
+            <p>Todos os direitos reservados &copy; 2026 - <strong>DUAT Studio</strong> | Aplicação DafterPro</p>
+            <p style="margin-top: 8px;">
+                <a href="index.html">Início</a> |
+                <a href="privacy.html">Política de Privacidade</a> |
+                <a href="mailto:Ramysiad92@gmail.com">Contacte-nos</a>
+            </p>
+        `
+    },
+    "fr-FR": {
+        dir: "ltr",
+        pageTitle: "DafterPro - Application de Comptabilité, Caisse et Groupes d'Épargne",
+        navHome: "Accueil",
+        navPrivacy: "Politique de Confidentialité",
+        contactTitle: "Contacter le développeur",
+        heroTitle: "DafterPro - Livre de Comptes & Caisse",
+        heroDesc: "Votre assistant intelligent pour gérer vos comptes quotidiens, suivre votre caisse et votre épargne, organiser vos clients et gérer vos tontines facilement et en toute sécurité.",
+        storeBtn: "Disponible sur Google Play",
+        sectionTitle: "Tout ce dont vous avez besoin pour gérer votre activité au même endroit",
+        cards: [
+            { title: "Caisse Quotidienne & Épargne", desc: "Enregistrez vos recettes et dépenses au quotidien et suivez votre bénéfice net et votre solde réel avec précision." },
+            { title: "Fiches Clients & Recouvrement", desc: "Un dossier complet pour chaque client et fournisseur affichant les soldes, échéances et rappels de paiement." },
+            { title: "Banques & Portefeuilles Électroniques", desc: "Enregistrez les coordonnées de portefeuilles mobiles, paiements instantanés et comptes bancaires de chaque client." },
+            { title: "Groupes d'Épargne Intelligents", desc: "Organisez vos tontines mensuelles, cotisations et dates de versement pour chaque membre avec alertes automatiques." },
+            { title: "Confidentialité & Sécurité Totale", desc: "Verrouillez l'application par empreinte digitale ou mot de passe pour protéger vos données financières." },
+            { title: "Fonctionne Hors Ligne", desc: "Vos données sont conservées sur votre téléphone et fonctionnent sans internet, avec sauvegarde sécurisée optionnelle." }
+        ],
+        privacyBoxTitle: "La confidentialité de vos données est notre priorité",
+        privacyBoxDesc: "DafterPro est conçu pour protéger vos données financières et commerciales selon les normes les plus strictes.",
+        privacyBoxLink: "Lire la Politique de Confidentialité complète &rarr;",
+        footer: `
+            <p>Tous droits réservés &copy; 2026 - <strong>DUAT Studio</strong> | Application DafterPro</p>
+            <p style="margin-top: 8px;">
+                <a href="index.html">Accueil</a> |
+                <a href="privacy.html">Politique de Confidentialité</a> |
+                <a href="mailto:Ramysiad92@gmail.com">Contact</a>
+            </p>
+        `
+    },
+    "hi-IN": {
+        dir: "ltr",
+        pageTitle: "DafterPro - बहीखाता, दैनिक कैश रजिस्टर और बचत समूह ऐप",
+        navHome: "मुख्य पृष्ठ",
+        navPrivacy: "गोपनीयता नीति",
+        contactTitle: "डेवलपर से संपर्क करें",
+        heroTitle: "DafterPro - बहीखाता और कैशबुक",
+        heroDesc: "आपके दैनिक हिसाब-किताब, कैश रजिस्टर और बचत, ग्राहकों के लेन-देन और बचत समूहों को अपने फ़ोन पर आसानी और सुरक्षा से प्रबंधित करने का स्मार्ट सहायक।",
+        storeBtn: "Google Play से डाउनलोड करें",
+        sectionTitle: "आपके व्यवसाय के प्रबंधन के लिए सब कुछ एक ही जगह",
+        cards: [
+            { title: "दैनिक कैश रजिस्टर और बचत", desc: "दैनिक आय और खर्च को तुरंत दर्ज करें, और अपने शुद्ध लाभ व वास्तविक कैश बैलेंस को सटीकता से जानें।" },
+            { title: "ग्राहक कार्ड और वसूली", desc: "प्रत्येक ग्राहक और आपूर्तिकर्ता के लिए पूरा रिकॉर्ड, जिसमें बकाया राशि, वसूली की तारीखें और भुगतान रिमाइंडर शामिल हैं।" },
+            { title: "बैंक और ई-वॉलेट सहायता", desc: "लेन-देन को आसान बनाने के लिए प्रत्येक ग्राहक के ई-वॉलेट, इंस्टेंट पेमेंट ऐप और बैंक खाते का विवरण सहेजें।" },
+            { title: "स्मार्ट बचत समूह", desc: "स्वचालित अलर्ट के साथ प्रत्येक सदस्य की मासिक किस्तों और भुगतान तिथियों को सटीक रूप से व्यवस्थित करें।" },
+            { title: "पूर्ण गोपनीयता और सुरक्षा", desc: "अपने वित्तीय डेटा को अनधिकृत पहुँच से बचाने के लिए ऐप को फ़िंगरप्रिंट या पासवर्ड से लॉक करें।" },
+            { title: "बिना इंटरनेट के काम करता है", desc: "आपका डेटा आपके फ़ोन में सुरक्षित रहता है और बिना इंटरनेट के कहीं भी काम करता है, साथ ही सुरक्षित बैकअप की सुविधा भी है।" }
+        ],
+        privacyBoxTitle: "आपके डेटा की गोपनीयता हमारी प्राथमिकता है",
+        privacyBoxDesc: "DafterPro आपके वित्तीय और व्यावसायिक डेटा को उच्चतम सुरक्षा मानकों के साथ सुरक्षित रखने के लिए बनाया गया है।",
+        privacyBoxLink: "पूरी गोपनीयता नीति पढ़ें &rarr;",
+        footer: `
+            <p>सर्वाधिकार सुरक्षित &copy; 2026 - <strong>DUAT Studio</strong> | DafterPro ऐप</p>
+            <p style="margin-top: 8px;">
+                <a href="index.html">मुख्य पृष्ठ</a> |
+                <a href="privacy.html">गोपनीयता नीति</a> |
+                <a href="mailto:Ramysiad92@gmail.com">संपर्क करें</a>
+            </p>
+        `
+    },
+    "de-DE": {
+        dir: "ltr",
+        pageTitle: "DafterPro - Kassenbuch, Kundenkonten & Spargruppen App",
+        navHome: "Startseite",
+        navPrivacy: "Datenschutz",
+        contactTitle: "Entwickler kontaktieren",
+        heroTitle: "DafterPro - Kassenbuch & Konten",
+        heroDesc: "Ihr smarter Assistent zur Verwaltung täglicher Konten, Tageskasse und Ersparnisse, Kundenumsätze und Spargruppen – einfach und sicher auf Ihrem Smartphone.",
+        storeBtn: "Jetzt bei Google Play holen",
+        sectionTitle: "Alles, was Sie für Ihre Geschäftsverwaltung brauchen, an einem Ort",
+        cards: [
+            { title: "Tageskasse & Ersparnisse", desc: "Erfassen Sie tägliche Einnahmen und Ausgaben in Echtzeit und behalten Sie Nettogewinn und Kassenbestand präzise im Blick." },
+            { title: "Kundenkarten & Zahlungseingänge", desc: "Vollständige Übersicht für jeden Kunden und Lieferanten mit Kontostand, Fälligkeitsterminen und Zahlungserinnerungen." },
+            { title: "Banken & E-Wallets Unterstützung", desc: "Speichern Sie E-Wallet-Daten, Sofortzahlungs-Apps und Bankverbindungen jedes Kunden für einfache Überweisungen." },
+            { title: "Smarte Spargruppen", desc: "Organisieren Sie monatliche Spargruppen, Raten und Auszahlungstermine für jedes Mitglied mit automatischen Erinnerungen." },
+            { title: "Voller Schutz & Privatsphäre", desc: "Sperren Sie die App per Fingerabdruck oder Passwort, um Ihre Finanz- und Geschäftsdaten vor unbefugtem Zugriff zu schützen." },
+            { title: "Funktioniert Offline", desc: "Ihre Daten bleiben lokal auf Ihrem Smartphone und funktionieren jederzeit ohne Internet – inklusive optionalem Backup." }
+        ],
+        privacyBoxTitle: "Der Schutz Ihrer Daten hat oberste Priorität",
+        privacyBoxDesc: "DafterPro wurde entwickelt, um Ihre Finanz- und Geschäftsdaten nach höchsten Sicherheitsstandards zu schützen.",
+        privacyBoxLink: "Vollständige Datenschutzerklärung lesen &rarr;",
+        footer: `
+            <p>Alle Rechte vorbehalten &copy; 2026 - <strong>DUAT Studio</strong> | DafterPro App</p>
+            <p style="margin-top: 8px;">
+                <a href="index.html">Startseite</a> |
+                <a href="privacy.html">Datenschutz</a> |
+                <a href="mailto:Ramysiad92@gmail.com">Kontakt</a>
+            </p>
+        `
+    },
+    "tr-TR": {
+        dir: "ltr",
+        pageTitle: "DafterPro - Hesap Defteri, Günlük Kasa ve Tasarruf Grupları Uygulaması",
+        navHome: "Ana Sayfa",
+        navPrivacy: "Gizlilik Politikası",
+        contactTitle: "Geliştiriciyle İletişime Geçin",
+        heroTitle: "DafterPro - Hesap ve Kasa Defteri",
+        heroDesc: "Günlük hesaplarınızı yönetmek, kasanızı ve birikimlerinizi takip etmek, müşteri işlemlerini düzenlemek ve tasarruf gruplarını kolayca yönetmek için akıllı yardımcınız.",
+        storeBtn: "Google Play'den İndirin",
+        sectionTitle: "İşinizi yönetmek için ihtiyacınız olan her şey tek bir yerde",
+        cards: [
+            { title: "Günlük Kasa ve Kumbara", desc: "Günlük gelir ve giderleri anında kaydedin, net kârınızı ve gerçek kasa bakiyenizi kolayca takip edin." },
+            { title: "Müşteri Kartları ve Tahsilat", desc: "Her müşteri ve tedarikçi için bakiyeyi, tahsilat tarihlerini ve ödeme hatırlatıcılarını gösteren eksiksiz profil." },
+            { title: "Banka ve E-Cüzdan Desteği",
