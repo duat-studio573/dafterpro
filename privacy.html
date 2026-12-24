@@ -57,11 +57,42 @@
             color: var(--primary);
         }
 
+        /* شريط اختيار اللغة */
+        .lang-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e2e8f0;
+            direction: ltr;
+        }
+        .lang-btn {
+            background-color: #f1f5f9;
+            color: var(--navy);
+            border: 1px solid #e2e8f0;
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .lang-btn:hover {
+            background-color: #e2e8f0;
+        }
+        .lang-btn.active {
+            background-color: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
         /* محتوى مفتوح على خلفية بيضاء نظيفة */
         .content {
             max-width: 780px;
             margin: 0 auto;
-            padding: 28px 20px 60px;
+            padding: 24px 20px 60px;
         }
         .policy-header {
             text-align: center;
@@ -106,7 +137,7 @@
             font-size: 1rem;
         }
         ul {
-            padding-right: 20px;
+            padding-inline-start: 20px;
         }
         .email-link {
             color: var(--primary);
@@ -150,6 +181,10 @@
             box-shadow: 0 4px 12px rgba(15, 118, 110, 0.35);
             z-index: 99;
         }
+        html[dir="ltr"] .floating-contact {
+            left: auto;
+            right: 20px;
+        }
         .floating-contact:hover {
             background-color: var(--primary-dark);
         }
@@ -176,60 +211,472 @@
 <div class="top-bar">
     <div class="top-bar-inner">
         <a href="index.html">
-            <img src="Logo.png" alt="شعار دفتر برو - DafterPro" class="brand-logo">
+            <img src="Logo.png" alt="DafterPro Logo" class="brand-logo">
         </a>
         <nav class="nav-links">
-            <a href="index.html">الرئيسية</a>
-            <a href="privacy.html">سياسة الخصوصية</a>
+            <a href="index.html" id="navHome">الرئيسية</a>
+            <a href="privacy.html" id="navPrivacy">سياسة الخصوصية</a>
         </nav>
     </div>
 </div>
 
 <div class="content">
-    <div class="policy-header">
-        <div class="policy-badge">— سياسة الخصوصية —</div>
-        <h1>سياسة الخصوصية لتطبيق دفتر برو (DafterPro)</h1>
-        <p class="meta-info"><strong>تاريخ التحديث:</strong> ديسمبر 2026 &nbsp;|&nbsp; <strong>المطور:</strong> DUAT Studio</p>
+    <div class="lang-bar" id="langBar">
+        <button class="lang-btn" data-lang="ar">العربية</button>
+        <button class="lang-btn" data-lang="en-US">English (US)</button>
+        <button class="lang-btn" data-lang="id">Indonesia</button>
+        <button class="lang-btn" data-lang="es-419">Español (LatAm)</button>
+        <button class="lang-btn" data-lang="pt-BR">Português (BR)</button>
+        <button class="lang-btn" data-lang="pt-PT">Português (PT)</button>
+        <button class="lang-btn" data-lang="fr-FR">Français</button>
+        <button class="lang-btn" data-lang="hi-IN">हिन्दी</button>
+        <button class="lang-btn" data-lang="de-DE">Deutsch</button>
+        <button class="lang-btn" data-lang="tr-TR">Türkçe</button>
     </div>
 
-    <div class="intro-card">
-        نحن في <strong>DUAT Studio</strong> نحترم خصوصيتك ونلتزم بحماية بياناتك الشخصية والمالية عند استخدامك لتطبيق <strong>دفتر برو (DafterPro)</strong>.
-    </div>
-
-    <h2>1. البيانات التي يتم حفظها واستخدامها</h2>
-    <ul>
-        <li><strong>البيانات المالية والحسابات:</strong> جميع السجلات، أسماء العملاء، المبالغ، والجمعيات التي تقوم بإدخالها تُحفظ محلياً على جهازك لتمكينك من إدارة أعمالك، ولا نقوم ببيعها أو مشاركتها مع أي طرف ثالث.</li>
-        <li><strong>جهات الاتصال (اختياري):</strong> عند اختيارك إضافة رقم هاتف عميل من سجل الهاتف، يتيح لك التطبيق اختيار الرقم المحدد فقط دون رفع قائمة جهات الاتصال كاملة إلى أي خوادم خارجية.</li>
-        <li><strong>المصادقة البيومترية (البصمة):</strong> تُستخدم ميزة البصمة لقفل التطبيق وحماية بياناتك محلياً على الهاتف فقط، ولا يتم تخزين بيانات البصمة داخل التطبيق.</li>
-    </ul>
-
-    <h2>2. المشتريات والاشتراكات</h2>
-    <p>تتم معالجة جميع عمليات الدفع والاشتراكات داخل التطبيق عبر نظام الفوترة الرسمي الآمن من <strong>Google Play Billing</strong>، ولا يقوم التطبيق بتخزين بيانات بطاقاتك البنكية.</p>
-
-    <h2>3. أمان البيانات</h2>
-    <p>نطبق إجراءات تقنية لحماية قاعدة بيانات التطبيق على هاتفك، وننصح دائماً بتفعيل قفل التطبيق بالبصمة أو كلمة المرور والاحتفاظ بنسخة احتياطية آمنة لبياناتك.</p>
-
-    <h2>4. التواصل معنا</h2>
-    <p>في حال وجود أي استفسارات بخصوص سياسة الخصوصية، يمكنك التواصل معنا مباشرة عبر البريد الإلكتروني الخاص بالمطور: <a href="mailto:Ramysiad92@gmail.com" class="email-link">Ramysiad92@gmail.com</a></p>
-
-    <a href="index.html" class="back">&rarr; العودة للصفحة الرئيسية</a>
+    <div id="policyBody"></div>
 </div>
 
-<a href="mailto:Ramysiad92@gmail.com" class="floating-contact" title="تواصل مع المطور" aria-label="تواصل مع المطور">
+<a href="mailto:Ramysiad92@gmail.com" class="floating-contact" id="floatingContact" title="تواصل مع المطور" aria-label="تواصل مع المطور">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <rect x="2" y="4" width="20" height="16" rx="2"></rect>
         <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
     </svg>
 </a>
 
-<footer>
-    <p>جميع الحقوق محفوظة &copy; 2026 - <strong>DUAT Studio</strong> | تطبيق دفتر برو</p>
-    <p style="margin-top: 8px;">
-        <a href="index.html">الرئيسية</a> |
-        <a href="privacy.html">سياسة الخصوصية</a> |
-        <a href="mailto:Ramysiad92@gmail.com">تواصل معنا</a>
-    </p>
-</footer>
+<footer id="footerContent"></footer>
+
+<script>
+const translations = {
+    "ar": {
+        dir: "rtl",
+        pageTitle: "سياسة الخصوصية - تطبيق دفتر برو (DafterPro)",
+        navHome: "الرئيسية",
+        navPrivacy: "سياسة الخصوصية",
+        contactTitle: "تواصل مع المطور",
+        body: `
+            <div class="policy-header">
+                <div class="policy-badge">— سياسة الخصوصية —</div>
+                <h1>سياسة الخصوصية لتطبيق دفتر برو (DafterPro)</h1>
+                <p class="meta-info"><strong>تاريخ التحديث:</strong> ديسمبر 2026 &nbsp;|&nbsp; <strong>المطور:</strong> DUAT Studio</p>
+            </div>
+            <div class="intro-card">
+                نحن في <strong>DUAT Studio</strong> نحترم خصوصيتك ونلتزم بحماية بياناتك الشخصية والمالية عند استخدامك لتطبيق <strong>دفتر برو (DafterPro)</strong>.
+            </div>
+            <h2>1. البيانات التي يتم حفظها واستخدامها</h2>
+            <ul>
+                <li><strong>البيانات المالية والحسابات:</strong> جميع السجلات، أسماء العملاء، المبالغ، والجمعيات التي تقوم بإدخالها تُحفظ محلياً على جهازك لتمكينك من إدارة أعمالك، ولا نقوم ببيعها أو مشاركتها مع أي طرف ثالث.</li>
+                <li><strong>جهات الاتصال (اختياري):</strong> عند اختيارك إضافة رقم هاتف عميل من سجل الهاتف، يتيح لك التطبيق اختيار الرقم المحدد فقط دون رفع قائمة جهات الاتصال كاملة إلى أي خوادم خارجية.</li>
+                <li><strong>المصادقة البيومترية (البصمة):</strong> تُستخدم ميزة البصمة لقفل التطبيق وحماية بياناتك محلياً على الهاتف فقط، ولا يتم تخزين بيانات البصمة داخل التطبيق.</li>
+            </ul>
+            <h2>2. المشتريات والاشتراكات</h2>
+            <p>تتم معالجة جميع عمليات الدفع والاشتراكات داخل التطبيق عبر نظام الفوترة الرسمي الآمن من <strong>Google Play Billing</strong>، ولا يقوم التطبيق بتخزين بيانات بطاقاتك البنكية.</p>
+            <h2>3. أمان البيانات</h2>
+            <p>نطبق إجراءات تقنية لحماية قاعدة بيانات التطبيق على هاتفك، وننصح دائماً بتفعيل قفل التطبيق بالبصمة أو كلمة المرور والاحتفاظ بنسخة احتياطية آمنة لبياناتك.</p>
+            <h2>4. التواصل معنا</h2>
+            <p>في حال وجود أي استفسارات بخصوص سياسة الخصوصية، يمكنك التواصل معنا مباشرة عبر البريد الإلكتروني الخاص بالمطور: <a href="mailto:Ramysiad92@gmail.com" class="email-link">Ramysiad92@gmail.com</a></p>
+            <a href="index.html" class="back">&rarr; العودة للصفحة الرئيسية</a>
+        `,
+        footer: `
+            <p>جميع الحقوق محفوظة &copy; 2026 - <strong>DUAT Studio</strong> | تطبيق دفتر برو</p>
+            <p style="margin-top: 8px;">
+                <a href="index.html">الرئيسية</a> |
+                <a href="privacy.html">سياسة الخصوصية</a> |
+                <a href="mailto:Ramysiad92@gmail.com">تواصل معنا</a>
+            </p>
+        `
+    },
+    "en-US": {
+        dir: "ltr",
+        pageTitle: "Privacy Policy - DafterPro App",
+        navHome: "Home",
+        navPrivacy: "Privacy Policy",
+        contactTitle: "Contact Developer",
+        body: `
+            <div class="policy-header">
+                <div class="policy-badge">— Privacy Policy —</div>
+                <h1>Privacy Policy for DafterPro</h1>
+                <p class="meta-info"><strong>Last Updated:</strong> December 2026 &nbsp;|&nbsp; <strong>Developer:</strong> DUAT Studio</p>
+            </div>
+            <div class="intro-card">
+                At <strong>DUAT Studio</strong>, we respect your privacy and are committed to protecting your personal and financial data when using the <strong>DafterPro</strong> app.
+            </div>
+            <h2>1. Data Stored and Used</h2>
+            <ul>
+                <li><strong>Financial Data & Accounts:</strong> All records, customer names, amounts, and savings groups you enter are stored locally on your device to help you manage your business. We never sell or share this data with any third party.</li>
+                <li><strong>Contacts (Optional):</strong> When you choose to add a customer's phone number from your phonebook, the app lets you pick that specific number only without uploading your full contact list to any external servers.</li>
+                <li><strong>Biometric Authentication (Fingerprint):</strong> The fingerprint feature is used solely to lock the app and protect your data locally on your device; biometric data is never stored inside the app.</li>
+            </ul>
+            <h2>2. Purchases and Subscriptions</h2>
+            <p>All in-app payments and subscriptions are processed through the official secure <strong>Google Play Billing</strong> system, and the app never stores your bank card details.</p>
+            <h2>3. Data Security</h2>
+            <p>We apply technical measures to protect the app's database on your phone, and we always recommend enabling fingerprint or password lock and keeping a secure backup of your data.</p>
+            <h2>4. Contact Us</h2>
+            <p>If you have any questions regarding this Privacy Policy, you can contact us directly via the developer's email: <a href="mailto:Ramysiad92@gmail.com" class="email-link">Ramysiad92@gmail.com</a></p>
+            <a href="index.html" class="back">&larr; Back to Home Page</a>
+        `,
+        footer: `
+            <p>All Rights Reserved &copy; 2026 - <strong>DUAT Studio</strong> | DafterPro App</p>
+            <p style="margin-top: 8px;">
+                <a href="index.html">Home</a> |
+                <a href="privacy.html">Privacy Policy</a> |
+                <a href="mailto:Ramysiad92@gmail.com">Contact Us</a>
+            </p>
+        `
+    },
+    "id": {
+        dir: "ltr",
+        pageTitle: "Kebijakan Privasi - Aplikasi DafterPro",
+        navHome: "Beranda",
+        navPrivacy: "Kebijakan Privasi",
+        contactTitle: "Hubungi Pengembang",
+        body: `
+            <div class="policy-header">
+                <div class="policy-badge">— Kebijakan Privasi —</div>
+                <h1>Kebijakan Privasi untuk DafterPro</h1>
+                <p class="meta-info"><strong>Pembaruan Terakhir:</strong> Desember 2026 &nbsp;|&nbsp; <strong>Pengembang:</strong> DUAT Studio</p>
+            </div>
+            <div class="intro-card">
+                Kami di <strong>DUAT Studio</strong> menghormati privasi Anda dan berkomitmen melindungi data pribadi serta keuangan Anda saat menggunakan aplikasi <strong>DafterPro</strong>.
+            </div>
+            <h2>1. Data yang Disimpan dan Digunakan</h2>
+            <ul>
+                <li><strong>Data Keuangan & Akun:</strong> Semua catatan, nama pelanggan, jumlah uang, dan kelompok tabungan yang Anda masukkan disimpan secara lokal di perangkat Anda untuk mengelola bisnis Anda, dan tidak pernah kami jual atau bagikan kepada pihak ketiga mana pun.</li>
+                <li><strong>Kontak (Opsional):</strong> Saat Anda memilih menambahkan nomor telepon pelanggan dari buku telepon, aplikasi hanya mengizinkan pemilihan nomor tersebut tanpa mengunggah seluruh daftar kontak ke server eksternal mana pun.</li>
+                <li><strong>Autentikasi Biometrik (Sidik Jari):</strong> Fitur sidik jari hanya digunakan untuk mengunci aplikasi dan melindungi data Anda secara lokal di ponsel, dan data sidik jari tidak pernah disimpan di dalam aplikasi.</li>
+            </ul>
+            <h2>2. Pembelian dan Langganan</h2>
+            <p>Semua proses pembayaran dan langganan dalam aplikasi ditangani melalui sistem penagihan resmi yang aman dari <strong>Google Play Billing</strong>, dan aplikasi tidak menyimpan detail kartu bank Anda.</p>
+            <h2>3. Keamanan Data</h2>
+            <p>Kami menerapkan langkah-langkah teknis untuk melindungi basis data aplikasi di ponsel Anda, dan kami selalu menyarankan mengaktifkan kunci sidik jari atau kata sandi serta menyimpan cadangan data Anda dengan aman.</p>
+            <h2>4. Hubungi Kami</h2>
+            <p>Jika ada pertanyaan mengenai Kebijakan Privasi ini, Anda dapat menghubungi kami langsung melalui email pengembang: <a href="mailto:Ramysiad92@gmail.com" class="email-link">Ramysiad92@gmail.com</a></p>
+            <a href="index.html" class="back">&larr; Kembali ke Halaman Utama</a>
+        `,
+        footer: `
+            <p>Hak Cipta Dilindungi &copy; 2026 - <strong>DUAT Studio</strong> | Aplikasi DafterPro</p>
+            <p style="margin-top: 8px;">
+                <a href="index.html">Beranda</a> |
+                <a href="privacy.html">Kebijakan Privasi</a> |
+                <a href="mailto:Ramysiad92@gmail.com">Hubungi Kami</a>
+            </p>
+        `
+    },
+    "es-419": {
+        dir: "ltr",
+        pageTitle: "Política de Privacidad - Aplicación DafterPro",
+        navHome: "Inicio",
+        navPrivacy: "Política de Privacidad",
+        contactTitle: "Contactar al desarrollador",
+        body: `
+            <div class="policy-header">
+                <div class="policy-badge">— Política de Privacidad —</div>
+                <h1>Política de Privacidad de DafterPro</h1>
+                <p class="meta-info"><strong>Fecha de actualización:</strong> Diciembre de 2026 &nbsp;|&nbsp; <strong>Desarrollador:</strong> DUAT Studio</p>
+            </div>
+            <div class="intro-card">
+                En <strong>DUAT Studio</strong> respetamos tu privacidad y nos comprometemos a proteger tus datos personales y financieros al utilizar la aplicación <strong>DafterPro</strong>.
+            </div>
+            <h2>1. Datos que se guardan y utilizan</h2>
+            <ul>
+                <li><strong>Datos financieros y cuentas:</strong> Todos los registros, nombres de clientes, montos y grupos de ahorro que ingresas se guardan localmente en tu dispositivo para permitirte administrar tu negocio, y no los vendemos ni compartimos con ningún tercero.</li>
+                <li><strong>Contactos (Opcional):</strong> Cuando eliges agregar el número de teléfono de un cliente desde tu agenda, la aplicación te permite seleccionar únicamente ese número específico sin subir toda tu lista de contactos a servidores externos.</li>
+                <li><strong>Autenticación biométrica (Huella digital):</strong> La función de huella digital se utiliza únicamente para bloquear la aplicación y proteger tus datos localmente en el teléfono; los datos biométricos no se almacenan dentro de la aplicación.</li>
+            </ul>
+            <h2>2. Compras y suscripciones</h2>
+            <p>Todos los pagos y suscripciones dentro de la aplicación se procesan a través del sistema oficial y seguro de <strong>Google Play Billing</strong>, y la aplicación no almacena los datos de tus tarjetas bancarias.</p>
+            <h2>3. Seguridad de los datos</h2>
+            <p>Aplicamos medidas técnicas para proteger la base de datos de la aplicación en tu teléfono, y siempre recomendamos activar el bloqueo por huella digital o contraseña y mantener una copia de seguridad de tus datos.</p>
+            <h2>4. Contáctanos</h2>
+            <p>Si tienes alguna consulta sobre esta Política de Privacidad, puedes comunicarte directamente con nosotros a través del correo electrónico del desarrollador: <a href="mailto:Ramysiad92@gmail.com" class="email-link">Ramysiad92@gmail.com</a></p>
+            <a href="index.html" class="back">&larr; Volver a la página principal</a>
+        `,
+        footer: `
+            <p>Todos los derechos reservados &copy; 2026 - <strong>DUAT Studio</strong> | Aplicación DafterPro</p>
+            <p style="margin-top: 8px;">
+                <a href="index.html">Inicio</a> |
+                <a href="privacy.html">Política de Privacidad</a> |
+                <a href="mailto:Ramysiad92@gmail.com">Contáctanos</a>
+            </p>
+        `
+    },
+    "pt-BR": {
+        dir: "ltr",
+        pageTitle: "Política de Privacidade - Aplicativo DafterPro",
+        navHome: "Início",
+        navPrivacy: "Política de Privacidade",
+        contactTitle: "Contatar o desenvolvedor",
+        body: `
+            <div class="policy-header">
+                <div class="policy-badge">— Política de Privacidade —</div>
+                <h1>Política de Privacidade do DafterPro</h1>
+                <p class="meta-info"><strong>Data de atualização:</strong> Dezembro de 2026 &nbsp;|&nbsp; <strong>Desenvolvedor:</strong> DUAT Studio</p>
+            </div>
+            <div class="intro-card">
+                Nós da <strong>DUAT Studio</strong> respeitamos a sua privacidade e temos o compromisso de proteger seus dados pessoais e financeiros ao usar o aplicativo <strong>DafterPro</strong>.
+            </div>
+            <h2>1. Dados armazenados e utilizados</h2>
+            <ul>
+                <li><strong>Dados financeiros e contas:</strong> Todos os registros, nomes de clientes, valores e grupos de poupança inseridos por você são salvos localmente no seu dispositivo para gerenciar seus negócios, e não os vendemos nem compartilhamos com terceiros.</li>
+                <li><strong>Contatos (Opcional):</strong> Ao optar por adicionar o número de telefone de um cliente da sua agenda, o aplicativo permite selecionar apenas esse número específico sem enviar toda a sua lista de contatos para servidores externos.</li>
+                <li><strong>Autenticação biométrica (Impressão digital):</strong> O recurso de impressão digital é usado apenas para bloquear o aplicativo e proteger seus dados localmente no celular; os dados biométricos não são armazenados no aplicativo.</li>
+            </ul>
+            <h2>2. Compras e assinaturas</h2>
+            <p>Todos os pagamentos e assinaturas no aplicativo são processados pelo sistema oficial e seguro do <strong>Google Play Billing</strong>, e o aplicativo não armazena os dados dos seus cartões bancários.</p>
+            <h2>3. Segurança dos dados</h2>
+            <p>Aplicamos medidas técnicas para proteger o banco de dados do aplicativo no seu telefone e recomendamos sempre ativar o bloqueio por impressão digital ou senha e manter um backup seguro dos seus dados.</p>
+            <h2>4. Fale conosco</h2>
+            <p>Em caso de dúvidas sobre esta Política de Privacidade, entre em contato diretamente pelo e-mail do desenvolvedor: <a href="mailto:Ramysiad92@gmail.com" class="email-link">Ramysiad92@gmail.com</a></p>
+            <a href="index.html" class="back">&larr; Voltar para a página inicial</a>
+        `,
+        footer: `
+            <p>Todos os direitos reservados &copy; 2026 - <strong>DUAT Studio</strong> | Aplicativo DafterPro</p>
+            <p style="margin-top: 8px;">
+                <a href="index.html">Início</a> |
+                <a href="privacy.html">Política de Privacidade</a> |
+                <a href="mailto:Ramysiad92@gmail.com">Contato</a>
+            </p>
+        `
+    },
+    "pt-PT": {
+        dir: "ltr",
+        pageTitle: "Política de Privacidade - Aplicação DafterPro",
+        navHome: "Início",
+        navPrivacy: "Política de Privacidade",
+        contactTitle: "Contactar o programador",
+        body: `
+            <div class="policy-header">
+                <div class="policy-badge">— Política de Privacidade —</div>
+                <h1>Política de Privacidade do DafterPro</h1>
+                <p class="meta-info"><strong>Data de atualização:</strong> Dezembro de 2026 &nbsp;|&nbsp; <strong>Programador:</strong> DUAT Studio</p>
+            </div>
+            <div class="intro-card">
+                Na <strong>DUAT Studio</strong>, respeitamos a sua privacidade e estamos empenhados em proteger os seus dados pessoais e financeiros ao utilizar a aplicação <strong>DafterPro</strong>.
+            </div>
+            <h2>1. Dados guardados e utilizados</h2>
+            <ul>
+                <li><strong>Dados financeiros e contas:</strong> Todos os registos, nomes de clientes, montantes e grupos de poupança introduzidos por si são guardados localmente no seu dispositivo para gerir o seu negócio, não sendo vendidos nem partilhados com terceiros.</li>
+                <li><strong>Contactos (Opcional):</strong> Quando opta por adicionar o número de telefone de um cliente a partir da agenda, a aplicação permite selecionar apenas esse número específico sem carregar toda a lista de contactos para servidores externos.</li>
+                <li><strong>Autenticação biométrica (Impressão digital):</strong> A funcionalidade de impressão digital é utilizada apenas para bloquear a aplicação e proteger os seus dados localmente no telemóvel; os dados biométricos não são armazenados na aplicação.</li>
+            </ul>
+            <h2>2. Compras e subscrições</h2>
+            <p>Todos os pagamentos e subscrições na aplicação são processados através do sistema oficial e seguro do <strong>Google Play Billing</strong>, e a aplicação não guarda os dados dos seus cartões bancários.</p>
+            <h2>3. Segurança dos dados</h2>
+            <p>Aplicamos medidas técnicas para proteger a base de dados da aplicação no seu telemóvel e recomendamos sempre ativar o bloqueio por impressão digital ou palavra-passe e manter uma cópia de segurança dos seus dados.</p>
+            <h2>4. Contacte-nos</h2>
+            <p>Caso tenha alguma questão sobre esta Política de Privacidade, pode contactar-nos diretamente através do e-mail do programador: <a href="mailto:Ramysiad92@gmail.com" class="email-link">Ramysiad92@gmail.com</a></p>
+            <a href="index.html" class="back">&larr; Voltar à página inicial</a>
+        `,
+        footer: `
+            <p>Todos os direitos reservados &copy; 2026 - <strong>DUAT Studio</strong> | Aplicação DafterPro</p>
+            <p style="margin-top: 8px;">
+                <a href="index.html">Início</a> |
+                <a href="privacy.html">Política de Privacidade</a> |
+                <a href="mailto:Ramysiad92@gmail.com">Contacte-nos</a>
+            </p>
+        `
+    },
+    "fr-FR": {
+        dir: "ltr",
+        pageTitle: "Politique de Confidentialité - Application DafterPro",
+        navHome: "Accueil",
+        navPrivacy: "Politique de Confidentialité",
+        contactTitle: "Contacter le développeur",
+        body: `
+            <div class="policy-header">
+                <div class="policy-badge">— Politique de Confidentialité —</div>
+                <h1>Politique de Confidentialité de DafterPro</h1>
+                <p class="meta-info"><strong>Date de mise à jour :</strong> Décembre 2026 &nbsp;|&nbsp; <strong>Développeur :</strong> DUAT Studio</p>
+            </div>
+            <div class="intro-card">
+                Chez <strong>DUAT Studio</strong>, nous respectons votre vie privée et nous engageons à protéger vos données personnelles et financières lors de l'utilisation de l'application <strong>DafterPro</strong>.
+            </div>
+            <h2>1. Données enregistrées et utilisées</h2>
+            <ul>
+                <li><strong>Données financières et comptes :</strong> Tous les enregistrements, noms de clients, montants et groupes d'épargne que vous saisissez sont enregistrés localement sur votre appareil pour vous permettre de gérer votre activité, et nous ne les vendons ni ne les partageons avec aucun tiers.</li>
+                <li><strong>Contacts (Optionnel) :</strong> Lorsque vous choisissez d'ajouter le numéro de téléphone d'un client depuis votre répertoire, l'application vous permet de sélectionner uniquement ce numéro précis sans envoyer l'intégralité de vos contacts vers des serveurs externes.</li>
+                <li><strong>Authentification biométrique (Empreinte digitale) :</strong> L'empreinte digitale est utilisée uniquement pour verrouiller l'application et protéger vos données localement sur votre téléphone ; aucune donnée biométrique n'est stockée dans l'application.</li>
+            </ul>
+            <h2>2. Achats et abonnements</h2>
+            <p>Tous les paiements et abonnements intégrés sont traités via le système de facturation officiel et sécurisé <strong>Google Play Billing</strong>, et l'application ne stocke jamais les données de vos cartes bancaires.</p>
+            <h2>3. Sécurité des données</h2>
+            <p>Nous appliquons des mesures techniques pour protéger la base de données de l'application sur votre téléphone et vous recommandons toujours d'activer le verrouillage par empreinte digitale ou mot de passe et de conserver une sauvegarde sécurisée de vos données.</p>
+            <h2>4. Nous contacter</h2>
+            <p>Pour toute question concernant cette Politique de Confidentialité, vous pouvez nous contacter directement par e-mail : <a href="mailto:Ramysiad92@gmail.com" class="email-link">Ramysiad92@gmail.com</a></p>
+            <a href="index.html" class="back">&larr; Retour à la page d'accueil</a>
+        `,
+        footer: `
+            <p>Tous droits réservés &copy; 2026 - <strong>DUAT Studio</strong> | Application DafterPro</p>
+            <p style="margin-top: 8px;">
+                <a href="index.html">Accueil</a> |
+                <a href="privacy.html">Politique de Confidentialité</a> |
+                <a href="mailto:Ramysiad92@gmail.com">Contact</a>
+            </p>
+        `
+    },
+    "hi-IN": {
+        dir: "ltr",
+        pageTitle: "गोपनीयता नीति - DafterPro ऐप",
+        navHome: "मुख्य पृष्ठ",
+        navPrivacy: "गोपनीयता नीति",
+        contactTitle: "डेवलपर से संपर्क करें",
+        body: `
+            <div class="policy-header">
+                <div class="policy-badge">— गोपनीयता नीति —</div>
+                <h1>DafterPro ऐप के लिए गोपनीयता नीति</h1>
+                <p class="meta-info"><strong>अपडेट तिथि:</strong> दिसंबर 2026 &nbsp;|&nbsp; <strong>डेवलपर:</strong> DUAT Studio</p>
+            </div>
+            <div class="intro-card">
+                <strong>DUAT Studio</strong> में हम आपकी गोपनीयता का सम्मान करते हैं और <strong>DafterPro</strong> ऐप का उपयोग करते समय आपके व्यक्तिगत और वित्तीय डेटा की सुरक्षा के लिए प्रतिबद्ध हैं।
+            </div>
+            <h2>1. सहेजा और उपयोग किया जाने वाला डेटा</h2>
+            <ul>
+                <li><strong>वित्तीय डेटा और खाते:</strong> आपके द्वारा दर्ज किए गए सभी रिकॉर्ड, ग्राहकों के नाम, राशि और बचत समूह आपके व्यवसाय के प्रबंधन के लिए आपके डिवाइस पर स्थानीय रूप से सहेजे जाते हैं, और हम इन्हें किसी तीसरे पक्ष को बेचते या साझा नहीं करते हैं।</li>
+                <li><strong>संपर्क (वैकल्पिक):</strong> जब आप फ़ोनबुक से किसी ग्राहक का फ़ोन नंबर जोड़ना चुनते हैं, तो ऐप आपकी पूरी संपर्क सूची को किसी बाहरी सर्वर पर अपलोड किए बिना केवल उसी विशिष्ट नंबर को चुनने की अनुमति देता है।</li>
+                <li><strong>बायोमेट्रिक प्रमाणीकरण (फ़िंगरप्रिंट):</strong> फ़िंगरप्रिंट सुविधा का उपयोग केवल ऐप को लॉक करने और आपके डेटा को फ़ोन पर स्थानीय रूप से सुरक्षित रखने के लिए किया जाता है; ऐप के अंदर कोई बायोमेट्रिक डेटा संग्रहीत नहीं किया जाता है।</li>
+            </ul>
+            <h2>2. खरीदारी और सदस्यता</h2>
+            <p>ऐप के भीतर सभी भुगतान और सदस्यताएँ आधिकारिक सुरक्षित <strong>Google Play Billing</strong> प्रणाली के माध्यम से संसाधित की जाती हैं, और ऐप आपके बैंक कार्ड का विवरण संग्रहीत नहीं करता है।</p>
+            <h2>3. डेटा सुरक्षा</h2>
+            <p>हम आपके फ़ोन पर ऐप के डेटाबेस की सुरक्षा के लिए तकनीकी उपाय लागू करते हैं, और हमेशा फ़िंगरप्रिंट या पासवर्ड लॉक सक्षम करने तथा अपने डेटा का सुरक्षित बैकअप रखने की सलाह देते हैं।</p>
+            <h2>4. हमसे संपर्क करें</h2>
+            <p>यदि गोपनीयता नीति के संबंध में आपके कोई प्रश्न हैं, तो आप सीधे डेवलपर के ईमेल पर संपर्क कर सकते हैं: <a href="mailto:Ramysiad92@gmail.com" class="email-link">Ramysiad92@gmail.com</a></p>
+            <a href="index.html" class="back">&larr; मुख्य पृष्ठ पर वापस जाएं</a>
+        `,
+        footer: `
+            <p>सर्वाधिकार सुरक्षित &copy; 2026 - <strong>DUAT Studio</strong> | DafterPro ऐप</p>
+            <p style="margin-top: 8px;">
+                <a href="index.html">मुख्य पृष्ठ</a> |
+                <a href="privacy.html">गोपनीयता नीति</a> |
+                <a href="mailto:Ramysiad92@gmail.com">संपर्क करें</a>
+            </p>
+        `
+    },
+    "de-DE": {
+        dir: "ltr",
+        pageTitle: "Datenschutzerklärung - DafterPro App",
+        navHome: "Startseite",
+        navPrivacy: "Datenschutz",
+        contactTitle: "Entwickler kontaktieren",
+        body: `
+            <div class="policy-header">
+                <div class="policy-badge">— Datenschutzerklärung —</div>
+                <h1>Datenschutzerklärung für die DafterPro App</h1>
+                <p class="meta-info"><strong>Stand:</strong> Dezember 2026 &nbsp;|&nbsp; <strong>Entwickler:</strong> DUAT Studio</p>
+            </div>
+            <div class="intro-card">
+                Wir bei <strong>DUAT Studio</strong> respektieren Ihre Privatsphäre und verpflichten uns, Ihre persönlichen und finanziellen Daten bei der Nutzung der <strong>DafterPro</strong> App zu schützen.
+            </div>
+            <h2>1. Gespeicherte und verwendete Daten</h2>
+            <ul>
+                <li><strong>Finanzdaten & Konten:</strong> Alle von Ihnen eingegebenen Aufzeichnungen, Kundennamen, Beträge und Spargruppen werden lokal auf Ihrem Gerät gespeichert, damit Sie Ihr Geschäft verwalten können. Wir verkaufen oder teilen diese Daten nicht mit Dritten.</li>
+                <li><strong>Kontakte (Optional):</strong> Wenn Sie eine Kundennummer aus Ihrem Telefonbuch hinzufügen möchten, können Sie ausschließlich diese eine Nummer auswählen, ohne Ihre gesamte Kontaktliste auf externe Server hochzuladen.</li>
+                <li><strong>Biometrische Authentifizierung (Fingerabdruck):</strong> Die Fingerabdruck-Funktion dient ausschließlich dazu, die App zu sperren und Ihre Daten lokal auf Ihrem Telefon zu schützen; biometrische Daten werden nicht in der App gespeichert.</li>
+            </ul>
+            <h2>2. Käufe und Abonnements</h2>
+            <p>Alle In-App-Zahlungen und Abonnements werden über das offizielle, sichere Abrechnungssystem <strong>Google Play Billing</strong> abgewickelt. Die App speichert keine Bankkartendaten.</p>
+            <h2>3. Datensicherheit</h2>
+            <p>Wir setzen technische Maßnahmen ein, um die Datenbank der App auf Ihrem Telefon zu schützen, und empfehlen stets, die Fingerabdruck- oder Passwortsperre zu aktivieren sowie eine sichere Datensicherung aufzubewahren.</p>
+            <h2>4. Kontakt</h2>
+            <p>Bei Fragen zur Datenschutzerklärung können Sie uns direkt über die E-Mail-Adresse des Entwicklers kontaktieren: <a href="mailto:Ramysiad92@gmail.com" class="email-link">Ramysiad92@gmail.com</a></p>
+            <a href="index.html" class="back">&larr; Zurück zur Startseite</a>
+        `,
+        footer: `
+            <p>Alle Rechte vorbehalten &copy; 2026 - <strong>DUAT Studio</strong> | DafterPro App</p>
+            <p style="margin-top: 8px;">
+                <a href="index.html">Startseite</a> |
+                <a href="privacy.html">Datenschutz</a> |
+                <a href="mailto:Ramysiad92@gmail.com">Kontakt</a>
+            </p>
+        `
+    },
+    "tr-TR": {
+        dir: "ltr",
+        pageTitle: "Gizlilik Politikası - DafterPro Uygulaması",
+        navHome: "Ana Sayfa",
+        navPrivacy: "Gizlilik Politikası",
+        contactTitle: "Geliştiriciyle İletişime Geçin",
+        body: `
+            <div class="policy-header">
+                <div class="policy-badge">— Gizlilik Politikası —</div>
+                <h1>DafterPro Uygulaması Gizlilik Politikası</h1>
+                <p class="meta-info"><strong>Güncelleme Tarihi:</strong> Aralık 2026 &nbsp;|&nbsp; <strong>Geliştirici:</strong> DUAT Studio</p>
+            </div>
+            <div class="intro-card">
+                <strong>DUAT Studio</strong> olarak gizliliğinize saygı duyuyor ve <strong>DafterPro</strong> uygulamasını kullanırken kişisel ve finansal verilerinizi korumayı taahhüt ediyoruz.
+            </div>
+            <h2>1. Saklanan ve Kullanılan Veriler</h2>
+            <ul>
+                <li><strong>Finansal Veriler ve Hesaplar:</strong> Girdiğiniz tüm kayıtlar, müşteri adları, tutarlar ve tasarruf grupları işinizi yönetebilmeniz için cihazınızda yerel olarak saklanır; üçüncü taraflara satılmaz veya paylaşılmaz.</li>
+                <li><strong>Kişiler (İsteğe Bağlı):</strong> Telefon rehberinden bir müşteri numarası eklemeyi seçtiğinizde, uygulama tüm kişi listenizi harici sunuculara yüklemeden yalnızca seçtiğiniz numarayı almanıza olanak tanır.</li>
+                <li><strong>Biyometrik Kimlik Doğrulama (Parmak İzi):</strong> Parmak izi özelliği yalnızca uygulamayı kilitlemek ve verilerinizi telefonda yerel olarak korumak için kullanılır; parmak izi verileri uygulama içinde saklanmaz.</li>
+            </ul>
+            <h2>2. Satın Almalar ve Abonelikler</h2>
+            <p>Uygulama içi tüm ödeme ve abonelik işlemleri resmi ve güvenli <strong>Google Play Billing</strong> sistemi üzerinden gerçekleştirilir; uygulama banka kartı bilgilerinizi saklamaz.</p>
+            <h2>3. Veri Güvenliği</h2>
+            <p>Telefonunuzdaki uygulama veritabanını korumak için teknik önlemler uyguluyoruz; parmak izi veya şifre kilidini etkinleştirmenizi ve verilerinizin güvenli bir yedeğini almanızı her zaman öneririz.</p>
+            <h2>4. Bize Ulaşın</h2>
+            <p>Gizlilik politikasıyla ilgili herhangi bir sorunuz varsa geliştirici e-posta adresi üzerinden doğrudan bizimle iletişime geçebilirsiniz: <a href="mailto:Ramysiad92@gmail.com" class="email-link">Ramysiad92@gmail.com</a></p>
+            <a href="index.html" class="back">&larr; Ana Sayfaya Dön</a>
+        `,
+        footer: `
+            <p>Tüm Hakları Saklıdır &copy; 2026 - <strong>DUAT Studio</strong> | DafterPro Uygulaması</p>
+            <p style="margin-top: 8px;">
+                <a href="index.html">Ana Sayfa</a> |
+                <a href="privacy.html">Gizlilik Politikası</a> |
+                <a href="mailto:Ramysiad92@gmail.com">İletişim</a>
+            </p>
+        `
+    }
+};
+
+function detectLanguage() {
+    const langs = navigator.languages && navigator.languages.length
+        ? navigator.languages
+        : [navigator.language || "ar"];
+
+    for (const raw of langs) {
+        const clean = raw.trim();
+        if (translations[clean]) return clean;
+
+        const lower = clean.toLowerCase();
+        if (lower.startsWith("ar")) return "ar";
+        if (lower.startsWith("id") || lower.startsWith("in")) return "id";
+        if (lower === "pt-pt") return "pt-PT";
+        if (lower.startsWith("pt")) return "pt-BR";
+        if (lower.startsWith("es")) return "es-419";
+        if (lower.startsWith("fr")) return "fr-FR";
+        if (lower.startsWith("hi")) return "hi-IN";
+        if (lower.startsWith("de")) return "de-DE";
+        if (lower.startsWith("tr")) return "tr-TR";
+        if (lower.startsWith("en")) return "en-US";
+    }
+    return "en-US";
+}
+
+function applyLanguage(code) {
+    const data = translations[code] || translations["ar"];
+    document.documentElement.lang = code;
+    document.documentElement.dir = data.dir;
+    document.title = data.pageTitle;
+    document.getElementById("navHome").textContent = data.navHome;
+    document.getElementById("navPrivacy").textContent = data.navPrivacy;
+    document.getElementById("floatingContact").title = data.contactTitle;
+    document.getElementById("floatingContact").setAttribute("aria-label", data.contactTitle);
+    document.getElementById("policyBody").innerHTML = data.body;
+    document.getElementById("footerContent").innerHTML = data.footer;
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === code);
+    });
+}
+
+document.querySelectorAll(".lang-btn").forEach(btn => {
+    btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+});
+
+applyLanguage(detectLanguage());
+</script>
 
 </body>
 </html>
